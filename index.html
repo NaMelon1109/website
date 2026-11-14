@@ -1978,6 +1978,26 @@
   .head-btn:hover { background: rgba(255, 255, 255, .26); }
   .head-btn:active { transform: scale(.94); }
 
+  /* 新版入口 */
+  .new-version-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 8px 20px rgba(249, 115, 22, .32);
+    transition: transform .18s, box-shadow .18s;
+  }
+  .new-version-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(249, 115, 22, .42); }
+  .new-version-btn:active { transform: translateY(0) scale(.97); }
+
   /* ========== 座位卡尺寸档位（随段位递进） ========== */
   .seat {
     width: 74px;
@@ -2033,6 +2053,7 @@
     .brand-text span { font-size: 10.5px; }
     .clock { padding: 6px 11px; font-size: 12px; }
     .head-btn { width: 34px; height: 34px; }
+    .new-version-btn { padding: 8px 10px; font-size: 12px; letter-spacing: 0; }
     .seat { width: 64px; height: 82px; padding: 5px 3px 4px; }
     .seat.size-0 { width: 61px; height: 79px; --sn: 10.5px; --ss: 15px; --sr: 9px; }
     .seat.size-1 { width: 63px; height: 81px; --sn: 11px;   --ss: 16px; --sr: 9px; }
@@ -2120,6 +2141,7 @@
       </div>
     </div>
     <div class="head-right">
+      <a class="new-version-btn" href="index-v2.html" title="体验全新改版（数据码互不通用）">✨ 新版</a>
       <span class="clock" id="clock">--</span>
       <button class="head-btn" id="dataCodeBtn" title="数据码同步（保存/导入全部数据）" aria-label="数据码同步">🔑</button>
       <button class="head-btn" id="fsBtn" title="切换全屏" aria-label="切换全屏">⛶</button>
