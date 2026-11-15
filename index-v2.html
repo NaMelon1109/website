@@ -2596,6 +2596,26 @@
   .seat-btn.plus { background: var(--mint); }
   .seat-btn.minus { background: var(--rose); }
 
+  /* 拖动换组：目标高亮 + 浮层跟随（鼠标 / 触摸通用） */
+  .seat-group.drop-ok {
+    outline: 3px dashed var(--ink);
+    outline-offset: 3px;
+    background: #fff7d6;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .seat.dragging { opacity: .35; transform: scale(.94); }
+  .seat.drag-ghost {
+    position: fixed;
+    margin: 0;
+    pointer-events: none;
+    z-index: 500;
+    opacity: .95;
+    transform: rotate(-3deg) scale(1.04);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  body.seat-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+  body.seat-dragging .seat { cursor: grabbing; }
+
   /* ---------- 弹窗 / 输入 ---------- */
   .modal {
     background: rgba(20, 20, 20, .42);
@@ -3158,7 +3178,7 @@
         <button class="tool-btn" id="addStudentBtn">＋ 学生</button>
         <button class="tool-btn ghost" id="resetConductBtn">一键重置</button>
       </div>
-      <p class="conduct-hint">拖动学生卡片到其他小组即可换组</p>
+      <p class="conduct-hint">拖动学生卡片到其他小组即可换组 · 触屏可长按后拖动</p>
 
       <div class="seating-board" id="seatingBoard"></div>
     </div>
@@ -5223,8 +5243,6 @@ const inputOk            = document.getElementById('inputOk');
 const inputCancel        = document.getElementById('inputCancel');
 
 let conductSort = 'seat';
-let draggingName = null;
-let dragStartBlocked = false;
 
 function renderLegend() {
   rankLegendEl.innerHTML = RANKS.map(r => {
@@ -5263,7 +5281,7 @@ function buildSeatHtml(s) {
   const style = conductSort === 'score' ? ` style="--hue:${hue}"` : '';
 
   return `
-    <div class="${cls} size-${size}" data-key="${escapeHtml(s.name)}"${style} draggable="true">
+    <div class="${cls} size-${size}" data-key="${escapeHtml(s.name)}"${style}>
       <button class="seat-del" data-act="del" title="删除学生">×</button>
       <div class="seat-name" title="${escapeHtml(s.name)} · ${rank.name}">${escapeHtml(s.name)}</div>
       <div class="seat-score">${score}</div>
@@ -5461,72 +5479,133 @@ function moveStudentToGroup(name, targetGroup) {
   showToast(`已将 ${name} 移到${targetGroup}`);
 }
 
+/* ---------- 拖动学生换组（鼠标 / 触摸通用） ---------- */
+let seatDrag = null;        // { name, seat, pointerId, startX, startY, lastX, lastY, started, timer }
+let seatDragGhost = null;
+
 function clearSeatDragState() {
-  draggingName = null;
-  seatingBoardEl.querySelectorAll('.dragging').forEach(el => el.classList.remove('dragging'));
-  seatingBoardEl.querySelectorAll('.drop-ok').forEach(el => el.classList.remove('drop-ok'));
+  if (seatDrag && seatDrag.timer) clearTimeout(seatDrag.timer);
+  if (seatDrag && seatDrag.seat) seatDrag.seat.classList.remove('dragging');
+  seatingBoardEl.querySelectorAll('.dragging, .drop-ok').forEach(el => el.classList.remove('dragging', 'drop-ok'));
+  if (seatDragGhost) { seatDragGhost.remove(); seatDragGhost = null; }
+  document.body.classList.remove('seat-dragging');
+  seatDrag = null;
 }
 
-/* 防止从「+ / − / 删除」按钮误触发拖动 */
-seatingBoardEl.addEventListener('mousedown', e => {
-  dragStartBlocked = !!e.target.closest('button');
-});
+function beginSeatDrag(x, y) {
+  if (!seatDrag || seatDrag.started) return;
+  seatDrag.started = true;
+  if (seatDrag.timer) { clearTimeout(seatDrag.timer); seatDrag.timer = null; }
 
-seatingBoardEl.addEventListener('dragstart', e => {
-  if (dragStartBlocked) { e.preventDefault(); return; }
+  const seat = seatDrag.seat;
+  if (!seat || !seat.isConnected) { clearSeatDragState(); return; }
 
-  const card = e.target.closest('.seat');
-  if (!card) return;
+  seat.classList.add('dragging');
 
-  draggingName = card.dataset.key;
-  card.classList.add('dragging');
+  const rect = seat.getBoundingClientRect();
+  const ghost = seat.cloneNode(true);
+  ghost.classList.add('drag-ghost');
+  ghost.style.width  = rect.width + 'px';
+  ghost.style.height = rect.height + 'px';
+  ghost.style.left   = (x - rect.width / 2) + 'px';
+  ghost.style.top    = (y - rect.height / 2) + 'px';
+  document.body.appendChild(ghost);
+  seatDragGhost = ghost;
 
-  if (e.dataTransfer) {
-    e.dataTransfer.effectAllowed = 'move';
-    try { e.dataTransfer.setData('text/plain', draggingName); } catch (err) {}
-  }
-});
+  document.body.classList.add('seat-dragging');
+  updateSeatDropTarget(x, y);
+}
 
-seatingBoardEl.addEventListener('dragover', e => {
-  if (!draggingName) return;
-
-  const block = e.target.closest('.seat-group');
-  if (!block) return;
-
-  e.preventDefault();
-
-  const targetGroup = block.dataset.group;
-  const same = nameToGroup[draggingName] === targetGroup;
-
-  if (e.dataTransfer) e.dataTransfer.dropEffect = same ? 'none' : 'move';
-
-  seatingBoardEl.querySelectorAll('.drop-ok').forEach(el => {
-    if (el !== block) el.classList.remove('drop-ok');
+function updateSeatDropTarget(x, y) {
+  if (!seatDrag || !seatDrag.started) return;
+  const el = document.elementFromPoint(x, y);
+  const block = el && el.closest ? el.closest('.seat-group') : null;
+  const valid = !!block && block.dataset.group !== nameToGroup[seatDrag.name];
+  seatingBoardEl.querySelectorAll('.seat-group').forEach(g => {
+    g.classList.toggle('drop-ok', valid && g === block);
   });
-  block.classList.toggle('drop-ok', !same);
-});
+}
 
-seatingBoardEl.addEventListener('dragleave', e => {
-  if (!seatingBoardEl.contains(e.relatedTarget)) {
-    seatingBoardEl.querySelectorAll('.drop-ok').forEach(el => el.classList.remove('drop-ok'));
+function moveSeatGhost(x, y) {
+  if (!seatDragGhost) return;
+  const rect = seatDragGhost.getBoundingClientRect();
+  seatDragGhost.style.left = (x - rect.width / 2) + 'px';
+  seatDragGhost.style.top  = (y - rect.height / 2) + 'px';
+}
+
+seatingBoardEl.addEventListener('pointerdown', e => {
+  if (seatDrag) return;
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+  const seat = e.target.closest('.seat');
+  if (!seat || e.target.closest('button')) return;   // 加减分/删除按钮不触发拖动
+
+  if (e.pointerType === 'mouse') e.preventDefault();  // 避免拖选文字
+
+  seatDrag = {
+    name: seat.dataset.key,
+    seat,
+    pointerId: e.pointerId,
+    startX: e.clientX,
+    startY: e.clientY,
+    lastX: e.clientX,
+    lastY: e.clientY,
+    started: false,
+    timer: null
+  };
+
+  /* 触摸屏：长按 260ms 进入拖动，避免与页面滚动冲突 */
+  if (e.pointerType !== 'mouse') {
+    seatDrag.timer = setTimeout(() => {
+      if (seatDrag && !seatDrag.started) beginSeatDrag(seatDrag.lastX, seatDrag.lastY);
+    }, 260);
   }
 });
 
-seatingBoardEl.addEventListener('drop', e => {
-  if (!draggingName) return;
+document.addEventListener('pointermove', e => {
+  if (!seatDrag || e.pointerId !== seatDrag.pointerId) return;
 
-  const block = e.target.closest('.seat-group');
-  if (!block) return;
+  seatDrag.lastX = e.clientX;
+  seatDrag.lastY = e.clientY;
 
-  e.preventDefault();
+  if (!seatDrag.started) {
+    const moved = Math.abs(e.clientX - seatDrag.startX) > 8 || Math.abs(e.clientY - seatDrag.startY) > 8;
+    if (!moved) return;
 
-  const name = draggingName;
-  const targetGroup = block.dataset.group;
+    if (e.pointerType === 'mouse') {
+      beginSeatDrag(e.clientX, e.clientY);
+    } else {
+      clearSeatDragState();   // 触摸时先移动说明是滚动页面，取消长按
+      return;
+    }
+  }
+
+  if (seatDrag && seatDrag.started) {
+    moveSeatGhost(e.clientX, e.clientY);
+    updateSeatDropTarget(e.clientX, e.clientY);
+  }
+}, { passive: true });
+
+/* 拖动过程中阻止触摸滚动 */
+document.addEventListener('touchmove', e => {
+  if (seatDrag && seatDrag.started) e.preventDefault();
+}, { passive: false });
+
+document.addEventListener('pointerup', e => {
+  if (!seatDrag || e.pointerId !== seatDrag.pointerId) return;
+
+  if (!seatDrag.started) { clearSeatDragState(); return; }
+
+  const name = seatDrag.name;
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  const block = el && el.closest ? el.closest('.seat-group') : null;
+  const targetGroup = block ? block.dataset.group : null;
+
   clearSeatDragState();
-  moveStudentToGroup(name, targetGroup);
+  if (targetGroup) moveStudentToGroup(name, targetGroup);
 });
 
-seatingBoardEl.addEventListener('dragend', clearSeatDragState);
+document.addEventListener('pointercancel', () => clearSeatDragState());
 
 sortConductBtn.addEventListener('click', () => {
   conductSort = conductSort === 'score' ? 'seat' : 'score';

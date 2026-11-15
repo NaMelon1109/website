@@ -2126,6 +2126,82 @@
     .mvp-score { font-size: 22px; }
     .mvp-rank { font-size: 10px; padding: 2px 7px; }
   }
+  /* ========== 强制引导新版（不可关闭） ========== */
+  .force-new-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(8, 12, 30, .84);
+    backdrop-filter: blur(6px);
+    overflow-y: auto;
+    animation: forceFade .3s ease;
+  }
+  @keyframes forceFade { from { opacity: 0; } to { opacity: 1; } }
+  .force-new-box {
+    position: relative;
+    width: min(440px, 100%);
+    padding: 30px 28px 24px;
+    border-radius: 22px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
+    animation: forcePop .34s cubic-bezier(.22, 1, .36, 1);
+  }
+  @keyframes forcePop {
+    from { opacity: 0; transform: scale(.92) translateY(10px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .force-new-badge {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    color: #1e293b;
+    font-size: 11.5px;
+    font-weight: 900;
+    letter-spacing: 2px;
+  }
+  .force-new-box h3 {
+    font-size: 21px;
+    color: #1e293b;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .force-new-box p {
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: #64748b;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+  .force-new-box p b { color: #334155; }
+  .force-new-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    color: #1e293b;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(249, 115, 22, .35);
+    transition: transform .16s, box-shadow .16s;
+  }
+  .force-new-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(249, 115, 22, .45); }
+  .force-new-btn:active { transform: translateY(0) scale(.98); }
+  .force-new-tip {
+    display: block;
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: #94a3b8;
+  }
 </style>
 </head>
 <body>
@@ -2467,6 +2543,20 @@
 </div>
 
 <div class="toast" id="toast"></div>
+
+<!-- 强制引导新版：无关闭按钮，Esc / 点击遮罩均无效 -->
+<div class="force-new-overlay" id="forceNewOverlay" role="dialog" aria-modal="true" aria-labelledby="forceNewTitle">
+  <div class="force-new-box">
+    <span class="force-new-badge">NEW</span>
+    <h3 id="forceNewTitle">课堂助手已更新</h3>
+    <p>
+      旧版已停止维护，请使用全新改版：<b>全新界面</b>、<b>小组编号快速切换</b>、<b>JSON 数据备份</b>。
+      点击下方按钮进入新版继续使用。
+    </p>
+    <a class="force-new-btn" href="index-v2.html">🚀 进入新版</a>
+    <small class="force-new-tip">旧版页面将不再提供功能更新</small>
+  </div>
+</div>
 
 <script>
 /* ==========================================================
