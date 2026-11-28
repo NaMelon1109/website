@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>高一17班 · 课堂助手</title>
+<title>高一17班 · 课堂助手 V3.0</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -1715,6 +1715,47 @@
     color: #475569;
     line-height: 1.75;
   }
+  /* 未识别小组：需手动选择 */
+  .import-group.unknown {
+    padding: 8px 10px;
+    border: 1px dashed #f59e0b;
+    border-radius: 10px;
+    background: #fffbeb;
+  }
+  .import-unknown-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .import-gtag.unknown { color: #92400e; background: #fef3c7; }
+  .import-unknown-count { font-size: 11.5px; font-weight: 700; color: #b45309; }
+  .import-unknown-list { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+  .import-unknown-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 4px 0;
+    border-top: 1px dashed #fcd34d;
+  }
+  .import-unknown-row:first-child { border-top: none; }
+  .import-unknown-name { font-size: 12.5px; font-weight: 800; color: #1e293b; }
+  .import-unknown-raw { font-size: 11px; font-weight: 700; color: #b45309; }
+  .import-group-select {
+    padding: 5px 9px;
+    border: 1.5px solid #f59e0b;
+    border-radius: 8px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1e293b;
+    cursor: pointer;
+    outline: none;
+  }
+  .import-group-select:focus { border-color: #d97706; box-shadow: 0 0 0 3px rgba(245, 158, 11, .18); }
   .import-actions {
     display: flex;
     gap: 10px;
@@ -2173,6 +2214,19 @@
   }
   .brand-text strong { display: block; font-size: 15.5px; font-weight: 900; letter-spacing: 1px; }
   .brand-text span { display: block; font-size: 11.5px; color: #5c5c5c; letter-spacing: .5px; margin-top: 2px; }
+  .version-chip {
+    margin-left: auto;
+    padding: 3px 8px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--sun);
+    color: var(--ink);
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    box-shadow: 2px 2px 0 var(--ink);
+    white-space: nowrap;
+  }
 
   .tabs {
     display: flex;
@@ -2677,6 +2731,28 @@
   .import-drop:hover { background: #fff7d6; border-color: var(--ink); }
   .import-drop.dragover { background: var(--sun); border-color: var(--ink); box-shadow: var(--hard-sm); }
   .import-summary, .import-preview, .import-file-meta { border-radius: var(--r-md); }
+  .import-group.unknown {
+    border: 2px dashed var(--ink);
+    background: #fff7d6;
+    border-radius: 12px;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .import-gtag.unknown {
+    background: var(--sun);
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+  }
+  .import-unknown-count { color: var(--ink); }
+  .import-unknown-row { border-top: 1.5px dashed var(--ink); }
+  .import-unknown-name { color: var(--ink); font-weight: 900; }
+  .import-unknown-raw { color: var(--ink); }
+  .import-group-select {
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    box-shadow: 2px 2px 0 var(--ink);
+    font-weight: 900;
+  }
+  .import-group-select:focus { border-color: var(--ink); box-shadow: 0 0 0 3px var(--sun); }
   .data-sep { background: #d9d2bf; }
   .toast {
     border: 2.5px solid var(--ink);
@@ -2906,8 +2982,9 @@
       <div class="brand-mark">17</div>
       <div class="brand-text">
         <strong>高一(17)班</strong>
-        <span>课堂助手 · 改版</span>
+        <span>课堂助手</span>
       </div>
+      <span class="version-chip">V3.0</span>
     </div>
 
     <nav class="tabs">
@@ -3243,15 +3320,16 @@
   <div class="modal-box import-box">
     <h3>导入座位表</h3>
     <p class="import-tip">
-      支持 Excel（.xlsx）与 CSV。每行一名学生：第一列姓名，第二列小组；小组留空会沿用上一行。
-      也可以做成座位网格，或在姓名上方单独一行写「一组」这类分组，程序会自动识别。
-      小组仅支持「一组」到「六组」（也接受 1组~6组），其他名称会归入一组。
+      支持 Word（.doc / .docx）、Excel（.xlsx）、CSV 与 TXT。每行一名学生：第一列姓名，第二列小组；小组留空会沿用上一行。
+      也可以做成 Word/Excel 表格或座位网格（单人单桌、九宫格均可），分组标签写在名字前或名字后都能识别。
+      小组仅支持「一组」到「六组」；无法识别小组的学生会逐个列出，可分别选择小组后再导入。
+      复杂排版的旧版 .doc 建议先在 Word 中「另存为」.docx 再导入。
     </p>
     <label class="import-drop" id="importDrop">
-      <input type="file" id="importFile" accept=".xlsx,.csv,.txt" aria-label="选择座位表文件" />
+      <input type="file" id="importFile" accept=".xlsx,.docx,.doc,.csv,.txt" aria-label="选择座位表文件" />
       <div class="import-drop-icon" id="importDropIcon">📄</div>
       <div class="import-drop-text">拖拽文件到这里，或点击选择</div>
-      <div class="import-drop-sub">支持 .xlsx / .csv / .txt，单个文件不超过 20 MB</div>
+      <div class="import-drop-sub">支持 .docx / .xlsx / .doc / .csv / .txt，单个文件不超过 20 MB</div>
     </label>
     <div class="import-file-meta" id="importFileMeta"></div>
     <div class="import-summary" id="importSummary">选择文件后会在这里显示识别结果</div>
@@ -5718,7 +5796,7 @@ function zipEntries(u8) {
       break;
     }
   }
-  if (eocd < 0) throw new Error('这个文件不是有效的 Excel（.xlsx）文件');
+  if (eocd < 0) throw new Error('这个文件不是有效的 Office 文件（.xlsx / .docx）');
 
   const count = zipU16(u8, eocd + 10);
   let p = zipU32(u8, eocd + 16);
@@ -5744,7 +5822,7 @@ function zipEntries(u8) {
 
 async function zipEntryBytes(u8, entry) {
   const p = entry.localOff;
-  if (zipU32(u8, p) !== 0x04034b50) throw new Error('Excel 文件结构损坏');
+  if (zipU32(u8, p) !== 0x04034b50) throw new Error('Office 文件结构损坏');
 
   const nameLen  = zipU16(u8, p + 26);
   const extraLen = zipU16(u8, p + 28);
@@ -5752,10 +5830,10 @@ async function zipEntryBytes(u8, entry) {
   const data = u8.subarray(start, start + entry.csize);
 
   if (entry.method === 0) return data;
-  if (entry.method !== 8) throw new Error('不支持的 Excel 压缩格式');
+  if (entry.method !== 8) throw new Error('不支持的文件压缩格式');
 
   if (typeof DecompressionStream === 'undefined') {
-    throw new Error('当前浏览器无法解压 .xlsx，请把表格另存为 CSV 后再导入');
+    throw new Error('当前浏览器无法解压 Office 文件，请把表格另存为 CSV 后再导入');
   }
 
   const ds = new DecompressionStream('deflate-raw');
@@ -5848,6 +5926,337 @@ async function readXlsxFile(file) {
   return parseSheetRows(await zipEntryText(u8, entries[sheetName]), shared);
 }
 
+/* ---------- Word（.docx）读取 ---------- */
+function docxText(node) {
+  return xmlTags(node, 't').map(t => t.textContent).join('');
+}
+
+/* 按文档顺序提取段落与表格行：段落 → 单格行；表格 → 每行单元格 */
+function parseDocxRows(xml) {
+  const doc = xmlDoc(xml);
+  const body = xmlTags(doc, 'body')[0];
+  if (!body) throw new Error('Word 文件中没有正文内容');
+
+  const rows = [];
+  Array.from(body.childNodes).forEach(node => {
+    if (node.nodeType !== 1) return;
+    const tag = node.localName || node.nodeName;
+
+    if (tag === 'p') {
+      const text = docxText(node).trim();
+      if (text) rows.push([text]);
+      return;
+    }
+    if (tag === 'tbl') {
+      xmlTags(node, 'tr').forEach(tr => {
+        const cells = xmlTags(tr, 'tc').map(tc => docxText(tc).trim());
+        if (cells.some(c => c)) rows.push(cells);
+      });
+    }
+  });
+
+  return rows;
+}
+
+async function readDocxBytes(buf) {
+  const u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  if (!(u8[0] === 0x50 && u8[1] === 0x4b)) {
+    throw new Error('不是有效的 Word（.docx）文件');
+  }
+  const entries = zipEntries(u8);
+  const entry = entries['word/document.xml'];
+  if (!entry) throw new Error('Word 文件中没有正文内容');
+  return parseDocxRows(await zipEntryText(u8, entry));
+}
+
+async function readDocxFile(file) {
+  return readDocxBytes(await file.arrayBuffer());
+}
+
+/* ---------- Word 97-2003（.doc，OLE 复合文档）读取 ---------- */
+function oleU16(u8, p) { return u8[p] | (u8[p + 1] << 8); }
+function oleU32(u8, p) {
+  return (u8[p] | (u8[p + 1] << 8) | (u8[p + 2] << 16) | (u8[p + 3] << 24)) >>> 0;
+}
+
+/* 从 OLE 复合文档中取出指定名称的流（如 WordDocument） */
+function readOleStream(u8, wanted) {
+  if (!(u8[0] === 0xD0 && u8[1] === 0xCF && u8[2] === 0x11 && u8[3] === 0xE0)) return null;
+
+  const secSize  = 1 << oleU16(u8, 0x1E);
+  const miniSize = 1 << oleU16(u8, 0x20);
+  const firstDir = oleU32(u8, 0x30);
+  const miniCut  = oleU32(u8, 0x38);
+  const firstMiniFat = oleU32(u8, 0x3C);
+  const firstDifat   = oleU32(u8, 0x44);
+  const numDifat     = oleU32(u8, 0x48);
+  if (!secSize || secSize > 65536) return null;
+
+  const secOff = s => (s + 1) * secSize;
+
+  /* FAT 扇区列表（含 DIFAT 扩展） */
+  const fatSectors = [];
+  for (let i = 0; i < 109; i++) {
+    const s = oleU32(u8, 0x4C + i * 4);
+    if (s !== 0xFFFFFFFF && s !== 0xFFFFFFFE) fatSectors.push(s);
+  }
+  let difat = firstDifat;
+  const perDifat = secSize / 4 - 1;
+  for (let i = 0; i < numDifat && difat !== 0xFFFFFFFF && difat !== 0xFFFFFFFE && secOff(difat) < u8.length; i++) {
+    const base = secOff(difat);
+    for (let k = 0; k < perDifat; k++) {
+      const s = oleU32(u8, base + k * 4);
+      if (s !== 0xFFFFFFFF && s !== 0xFFFFFFFE) fatSectors.push(s);
+    }
+    difat = oleU32(u8, base + perDifat * 4);
+  }
+
+  const fat = [];
+  fatSectors.forEach(s => {
+    const base = secOff(s);
+    if (base >= u8.length) return;
+    for (let k = 0; k < secSize / 4; k++) fat.push(oleU32(u8, base + k * 4));
+  });
+  if (!fat.length) return null;
+
+  const readChain = (start, size) => {
+    const parts = [];
+    const seen = new Set();
+    let s = start;
+    while (s !== 0xFFFFFFFE && s !== 0xFFFFFFFF && !seen.has(s)) {
+      seen.add(s);
+      const b = secOff(s);
+      if (b >= u8.length) break;
+      parts.push(u8.subarray(b, Math.min(b + secSize, u8.length)));
+      s = fat[s];
+    }
+    const total = parts.reduce((n, c) => n + c.length, 0);
+    const out = new Uint8Array(total);
+    let p = 0;
+    parts.forEach(c => { out.set(c, p); p += c.length; });
+    return size != null ? out.subarray(0, Math.min(size, out.length)) : out;
+  };
+
+  /* 目录项 */
+  const dir = readChain(firstDir);
+  const entries = [];
+  for (let p = 0; p + 128 <= dir.length; p += 128) {
+    const nameLen = oleU16(dir, p + 0x40);
+    let name = '';
+    for (let k = 0; k < nameLen - 2 && p + k + 1 < dir.length; k += 2) {
+      name += String.fromCharCode(oleU16(dir, p + k));
+    }
+    entries.push({
+      name,
+      type: dir[p + 0x42],
+      start: oleU32(dir, p + 0x74),
+      size: oleU32(dir, p + 0x78)
+    });
+  }
+
+  const target = entries.find(e => e.type === 2 && e.name === wanted);
+  if (!target) return null;
+
+  /* 小流走 mini stream / mini FAT */
+  if (target.size < miniCut) {
+    const root = entries.find(e => e.type === 5);
+    if (!root) return null;
+    const miniStream = readChain(root.start, root.size);
+    const mfBytes = readChain(firstMiniFat);
+    const miniFat = [];
+    for (let k = 0; k + 4 <= mfBytes.length; k += 4) miniFat.push(oleU32(mfBytes, k));
+
+    const parts = [];
+    const seen = new Set();
+    let s = target.start;
+    while (s !== 0xFFFFFFFE && s !== 0xFFFFFFFF && !seen.has(s)) {
+      seen.add(s);
+      const b = s * miniSize;
+      if (b >= miniStream.length) break;
+      parts.push(miniStream.subarray(b, Math.min(b + miniSize, miniStream.length)));
+      s = miniFat[s];
+    }
+    const total = parts.reduce((n, c) => n + c.length, 0);
+    const out = new Uint8Array(total);
+    let p2 = 0;
+    parts.forEach(c => { out.set(c, p2); p2 += c.length; });
+    return out.subarray(0, Math.min(target.size, out.length));
+  }
+
+  return readChain(target.start, target.size);
+}
+
+function docCharOk(code) {
+  return (code >= 0x20 && code <= 0x7E) ||
+    (code >= 0x4E00 && code <= 0x9FFF) ||
+    (code >= 0x3000 && code <= 0x303F) ||
+    (code >= 0xFF00 && code <= 0xFFEF) ||
+    (code >= 0x2000 && code <= 0x206F) ||
+    code === 0x00B7 || code === 0x00A0 ||
+    code === 7 || code === 9 || code === 10 || code === 11 || code === 12 || code === 13;
+}
+
+/* .doc 正文以 UTF-16LE 存储：\x07 单元格/行结束，\x0D 段落 */
+function docText16(u8, offset) {
+  let out = '', run = '';
+  for (let i = offset; i + 1 < u8.length; i += 2) {
+    const code = u8[i] | (u8[i + 1] << 8);
+    if (docCharOk(code)) {
+      if (code === 7) run += '\t';
+      else if (code === 11 || code === 12 || code === 13) run += '\n';
+      else run += String.fromCharCode(code);
+    } else {
+      if (run.length >= 2) out += run + '\n';
+      run = '';
+    }
+  }
+  if (run.length >= 2) out += run + '\n';
+  return out;
+}
+
+/* 少数 .doc 使用 8 位编码（GBK） */
+function docText8(u8) {
+  const chunks = [];
+  let cur = [];
+  const flush = () => { if (cur.length >= 4) chunks.push(new Uint8Array(cur)); cur = []; };
+  for (let i = 0; i < u8.length; i++) {
+    const b = u8[i];
+    if ((b >= 0x20 && b <= 0x7E) || b >= 0x81 || b === 7 || b === 9 || b === 10 || b === 11 || b === 12 || b === 13) {
+      cur.push(b === 7 ? 9 : (b >= 11 && b <= 13) ? 10 : b);
+    } else flush();
+  }
+  flush();
+
+  let text = '';
+  chunks.forEach(c => {
+    try { text += new TextDecoder('gbk').decode(c) + '\n'; }
+    catch (e) { text += new TextDecoder().decode(c) + '\n'; }
+  });
+  return text;
+}
+
+/* 把 Word 控制字符转换成行/单元格分隔，并丢弃域代码指令 */
+function docTextToLines(text) {
+  let out = '';
+  let field = 0; /* 1 = 域指令（丢弃），2 = 域结果（保留） */
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    if (c === 0x13) { field = 1; continue; }
+    if (c === 0x14) { field = 2; continue; }
+    if (c === 0x15) { field = 0; continue; }
+    if (field === 1) continue;
+    if (c === 7) { out += '\t'; continue; }                 /* 单元格/行结束 */
+    if (c === 13 || c === 11 || c === 12) { out += '\n'; continue; } /* 段落/换行 */
+    if (c < 0x20) continue;                                 /* 图片锚点等 */
+    out += text[i];
+  }
+  return out;
+}
+
+/* 8 位分片（压缩存储）：中文文档通常是 GBK */
+function docDecodeBytes(bytes) {
+  try { return new TextDecoder('gbk').decode(bytes); }
+  catch (e) { return new TextDecoder('windows-1252').decode(bytes); }
+}
+
+/* 按分片表（CLX / PlcPcd）精确取出 .doc 正文 */
+function docPieceText(u8) {
+  const wd = readOleStream(u8, 'WordDocument');
+  if (!wd || wd.length < 0x1AA) return '';
+
+  const flags = oleU16(wd, 0x0A);
+  const table = readOleStream(u8, (flags & 0x0200) ? '1Table' : '0Table')
+    || readOleStream(u8, '1Table')
+    || readOleStream(u8, '0Table');
+  if (!table) return '';
+
+  const fcClx = oleU32(wd, 0x01A2);
+  const lcbClx = oleU32(wd, 0x01A6);
+  if (!lcbClx || fcClx + lcbClx > table.length) return '';
+
+  const clx = table.subarray(fcClx, fcClx + lcbClx);
+  let i = 0;
+  while (i < clx.length && clx[i] === 0x01) {
+    if (i + 3 > clx.length) return '';
+    i += 3 + oleU16(clx, i + 1);
+  }
+  if (i >= clx.length || clx[i] !== 0x02) return '';
+
+  const lcb = oleU32(clx, i + 1);
+  if (i + 5 + lcb > clx.length) return '';
+  const plc = clx.subarray(i + 5, i + 5 + lcb);
+  const n = Math.floor((lcb - 4) / 12);
+  if (n <= 0) return '';
+
+  let text = '';
+  for (let k = 0; k < n; k++) {
+    const start = oleU32(plc, 4 * k);
+    const end = oleU32(plc, 4 * (k + 1));
+    const len = end - start;
+    if (len <= 0) continue;
+
+    const pcd = 4 * (n + 1) + 8 * k;
+    if (pcd + 8 > plc.length) break;
+    let fc = oleU32(plc, pcd + 2);
+    if (fc & 0x40000000) {
+      const off = Math.floor((fc & 0x3FFFFFFF) / 2);
+      text += docDecodeBytes(wd.subarray(off, Math.min(off + len, wd.length)));
+    } else {
+      const off = fc & 0x3FFFFFFF;
+      text += new TextDecoder('utf-16le').decode(wd.subarray(off, Math.min(off + len * 2, wd.length)));
+    }
+  }
+  return text;
+}
+
+function docTextToRows(text) {
+  const junk = /^(microsoft|word|normal|times|arial|calibri|宋体|黑体|仿宋|楷体|标题|正文|作者|主题|创建|字体|默认|页面|页眉|页脚)/i;
+  return docTextToLines(String(text))
+    .split('\n')
+    .map(line => line.split('\t')
+      .flatMap(cell => splitCellNames(cell))
+      .map(c => c.replace(/[\u0000-\u001f]/g, '').trim())
+      .filter(c => c && !junk.test(c)))
+    .filter(cells => cells.length && cells.some(c => c.length <= 12));
+}
+
+async function readDocFile(file) {
+  const u8 = new Uint8Array(await file.arrayBuffer());
+
+  /* 有些 .doc 其实是改了后缀的 .docx */
+  if (u8[0] === 0x50 && u8[1] === 0x4B) return readDocxBytes(u8);
+  if (!(u8[0] === 0xD0 && u8[1] === 0xCF && u8[2] === 0x11 && u8[3] === 0xE0)) {
+    throw new Error('不是有效的 Word .doc 文件');
+  }
+
+  const cjkCount = s => (s.match(/[\u4e00-\u9fff]/g) || []).length;
+
+  /* 优先按分片表精确读取正文（避免把字体表、样式数据当成文字） */
+  let text = '';
+  try { text = docPieceText(u8); } catch (e) { text = ''; }
+
+  if (cjkCount(text) < 4) {
+    let stream = null;
+    try { stream = readOleStream(u8, 'WordDocument'); } catch (e) { stream = null; }
+    const src = stream || u8;
+    const a = docText16(src, 0);
+    const b = docText16(src, 1);
+    text = a.length >= b.length ? a : b;
+
+    if (cjkCount(text) < 4) {
+      const t8 = docText8(src);
+      if (cjkCount(t8) > cjkCount(text)) text = t8;
+    }
+  }
+
+  const rows = docTextToRows(text);
+  const hasName = rows.some(cells => cells.some(c => isNameLike(cleanName(c))));
+  if (!hasName) {
+    throw new Error('未能从 .doc 中读取到文字，请在 Word 中另存为 .docx 后重试');
+  }
+  return rows;
+}
+
 /* ---------- CSV / 文本读取 ---------- */
 function parseDelimited(text) {
   const lines = text.replace(/\r\n?/g, '\n').split('\n');
@@ -5901,6 +6310,25 @@ async function readTableFile(file) {
 /* ---------- 把表格行转换成学生名单 ---------- */
 const GROUP_LABEL_RE = /^第?[一二三四五六七八九十0-9]+组$/;
 const HEADER_WORDS   = /^(姓名|学生|学生姓名|名字|小组|组别|组名|小组名|序号|编号)$/;
+const SEAT_JUNK      = /^(讲台|讲桌|黑板|白板|屏幕|投影|投影仪|电脑|空调|过道|走道|通道|前门|后门|门|窗|窗户|教室|办公室|座位表|座位名单|座次表|花名册|名单|备注|合计|总计|男生|女生|男|女|教师|班主任|姓名|学生|学生姓名|名字|小组|组别|组名|小组名|序号|编号)$/;
+
+/* 单元格内可能并排写多名学生：按全角空格/连续空格/换行拆分（单人单桌时每格一人） */
+function splitCellNames(raw) {
+  return String(raw == null ? '' : raw)
+    .split(/[\u3000]+|\n|\r|\s{2,}/)
+    .map(v => v.trim())
+    .filter(Boolean);
+}
+
+/* 座位表里的非姓名文字（讲台、过道等） */
+function isNameLike(s) {
+  if (!s || s.length > 12) return false;
+  if (/^\d+$/.test(s)) return false;
+  if (HEADER_WORDS.test(s) || SEAT_JUNK.test(s)) return false;
+  if (/^.{1,8}组$/.test(s)) return false;
+  if (/^[\u4e00-\u9fff·•]+$/.test(s)) return s.length >= 2;
+  return /^[A-Za-z][A-Za-z·.\-']{1,15}$/.test(s);
+}
 
 function cleanName(raw) {
   return String(raw)
@@ -5950,7 +6378,16 @@ function rowsToStudents(rows) {
   let nameCol   = 0;
   let groupCol  = detectGroupColumn(rows);
   let currentGroup = '';
+  let currentRawGroup = '';
   let headerDone = false;
+
+  const pushName = (raw, group, rawGroup) => {
+    const name = cleanName(raw);
+    if (!isNameLike(name)) return;
+    out.push({ name, group, rawGroup });
+  };
+
+  const isLabel = v => /^.{1,8}组$/.test(String(v).trim());
 
   rows.forEach(cells => {
     const vals = (cells || []).map(v => String(v == null ? '' : v).trim());
@@ -5966,33 +6403,81 @@ function rowsToStudents(rows) {
         groupCol = groupHit ? groupHit.i : -1;
         return;
       }
-      if (nonEmpty.length === 1 && /^(座位表|座位名单|名单|班级座位表)$/.test(nonEmpty[0].v)) {
+      if (nonEmpty.length === 1 && /(座位表|座位名单|座次表|花名册|名单)/.test(nonEmpty[0].v)) {
         headerDone = true;
         return;
       }
     }
 
-    /* 单独一格的「一组」这类分组标题行 */
-    if (nonEmpty.length === 1 && GROUP_LABEL_RE.test(nonEmpty[0].v)) {
-      currentGroup = normalizeGroupName(nonEmpty[0].v) || currentGroup;
-      return;
-    }
-
+    /* 有明确的小组列：按列读取 */
     if (groupCol >= 0) {
       const name = cleanName(vals[nameCol] || '');
       const g = vals[groupCol] || '';
-      if (g) currentGroup = normalizeGroupName(g);
+      if (g) {
+        const norm = normalizeGroupName(g);
+        currentGroup    = norm;
+        currentRawGroup = norm ? '' : g;
+      }
       if (!name || HEADER_WORDS.test(name)) return;
-      out.push({ name, group: currentGroup || '一组' });
+      pushName(name, currentGroup, currentRawGroup);
       return;
     }
 
-    /* 无小组列：同一行每个非空单元格都当作一个座位 */
+    /* 行内出现分组标签：兼容「组名在名字前」与「组名在名字后」两种座位表 */
+    const labels = nonEmpty.filter(o => isLabel(o.v));
+    if (labels.length) {
+      const first = nonEmpty.indexOf(labels[0]);
+      const last  = nonEmpty.indexOf(labels[labels.length - 1]);
+      const test  = v => isNameLike(cleanName(v));
+
+      let before = 0;
+      let after  = 0;
+      nonEmpty.slice(0, first).forEach(o => splitCellNames(o.v).forEach(v => { if (test(v)) before++; }));
+      nonEmpty.slice(last + 1).forEach(o => splitCellNames(o.v).forEach(v => { if (test(v)) after++; }));
+
+      /* 标签前名字更多 → 标签收尾（名字后置）；否则标签开头（名字前置） */
+      if (before > after) {
+        let pending = [];
+        nonEmpty.forEach(o => {
+          if (isLabel(o.v)) {
+            const norm = normalizeGroupName(o.v);
+            const g = norm;
+            const raw = norm ? '' : o.v.trim();
+            pending.forEach(p => pushName(p, g, raw));
+            pending = [];
+          } else {
+            splitCellNames(o.v).forEach(p => pending.push(p));
+          }
+        });
+        /* 行末没有对应标签的名字（常见于讲台旁的单人单桌）：交给用户逐个选择 */
+        pending.forEach(p => pushName(p, '', ''));
+        currentGroup = '';
+        currentRawGroup = '';
+        return;
+      }
+
+      let labelGroup = currentGroup;
+      let labelRaw   = currentRawGroup;
+      nonEmpty.slice(0, first).forEach(o => {
+        splitCellNames(o.v).forEach(p => pushName(p, labelGroup, labelRaw));
+      });
+      nonEmpty.slice(first).forEach(o => {
+        if (isLabel(o.v)) {
+          const norm = normalizeGroupName(o.v);
+          labelGroup = norm;
+          labelRaw   = norm ? '' : o.v.trim();
+        } else {
+          splitCellNames(o.v).forEach(p => pushName(p, labelGroup, labelRaw));
+        }
+      });
+      currentGroup    = labelGroup;
+      currentRawGroup = labelRaw;
+      return;
+    }
+
+    /* 没有标签：沿用上一组，每个非空单元格（单人单桌）都是一名学生 */
     nonEmpty.forEach(o => {
-      const name = cleanName(o.v);
-      if (!name || HEADER_WORDS.test(name)) return;
-      if (/^\d+$/.test(name)) return;
-      out.push({ name, group: currentGroup || '一组' });
+      splitCellNames(o.v).forEach(p => pushName(p, currentGroup, currentRawGroup));
     });
   });
 
@@ -6010,12 +6495,19 @@ function collectParsed(raw) {
     if (!name) { invalid++; return; }
     if (seen.has(name)) { dup++; return; }
     seen.add(name);
-    /* 座位表提交仅允许「一组」~「六组」，其他名称归入一组 */
-    list.push({ name, group: GROUP_PRESETS.includes(s.group) ? s.group : '一组' });
+
+    /* 仅接受「一组」~「六组」；其他小组保留原始名称，交给用户手动指定 */
+    const ok = GROUP_PRESETS.includes(s.group);
+    list.push({
+      name,
+      group: ok ? s.group : '',
+      rawGroup: ok ? '' : (s.rawGroup || '')
+    });
   });
 
   const groups = [];
   list.forEach(s => {
+    if (!s.group) return;
     let g = groups.find(x => x.name === s.group);
     if (!g) { g = { name: s.group, list: [] }; groups.push(g); }
     g.list.push(s.name);
@@ -6026,14 +6518,96 @@ function collectParsed(raw) {
 
 async function readSeatingFile(file) {
   const name = (file.name || '').toLowerCase();
-  return /\.xlsx$/.test(name) ? readXlsxFile(file) : readTableFile(file);
+  if (/\.xlsx$/.test(name)) return readXlsxFile(file);
+  if (/\.docx$/.test(name)) return readDocxFile(file);
+  if (/\.doc$/.test(name)) return readDocFile(file);
+  return readTableFile(file);
 }
 
 /* ---------- 弹窗交互 ---------- */
-function renderImportPreview(data) {
-  importParsed = data.list;
+let importMeta = null;
 
-  if (!data.list.length) {
+function paintImportPreview() {
+  const groups = [];
+  const unknown = [];
+
+  importParsed.forEach(s => {
+    if (!GROUP_PRESETS.includes(s.group)) { unknown.push(s); return; }
+    let g = groups.find(x => x.name === s.group);
+    if (!g) { g = { name: s.group, list: [] }; groups.push(g); }
+    g.list.push(s.name);
+  });
+
+  const knownHtml = groups.map(g => `
+    <div class="import-group">
+      <span class="import-gtag">${escapeHtml(g.name)} · ${g.list.length} 人</span>
+      <span class="import-gnames">${g.list.map(escapeHtml).join('、')}</span>
+    </div>
+  `).join('');
+
+  /* 未识别小组的学生逐个列出，每人单独选择小组 */
+  const unknownHtml = unknown.length ? `
+    <div class="import-group unknown">
+      <div class="import-unknown-head">
+        <span class="import-gtag unknown">未识别小组</span>
+        <span class="import-unknown-count">${unknown.length} 人 · 请分别为每人选择小组</span>
+      </div>
+      <div class="import-unknown-list">
+        ${unknown.map(s => `
+          <div class="import-unknown-row">
+            <span class="import-unknown-name">${escapeHtml(s.name)}</span>
+            ${s.rawGroup ? `<span class="import-unknown-raw">原组名：${escapeHtml(s.rawGroup)}</span>` : ''}
+            <select class="import-group-select" data-name="${escapeHtml(s.name)}" aria-label="为 ${escapeHtml(s.name)} 选择小组">
+              <option value="">选择小组</option>
+              ${GROUP_PRESETS.map(n => `<option value="${n}"${s.group === n ? ' selected' : ''}>${n}</option>`).join('')}
+            </select>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  ` : '';
+
+  importPreviewEl.innerHTML = knownHtml + unknownHtml;
+  importPreviewEl.classList.add('show');
+  refreshImportAssignState();
+}
+
+function refreshImportAssignState() {
+  const total    = importParsed.length;
+  const missing  = importParsed.filter(s => !GROUP_PRESETS.includes(s.group)).length;
+  const groupCnt = new Set(importParsed.filter(s => GROUP_PRESETS.includes(s.group)).map(s => s.group)).size;
+
+  const extra = [];
+  if (importMeta && importMeta.dup) extra.push(`跳过重复 ${importMeta.dup} 人`);
+  if (importMeta && importMeta.invalid) extra.push(`跳过无效 ${importMeta.invalid} 行`);
+  const suffix = extra.length ? `（${extra.join('，')}）` : '';
+
+  importAppendBtn.textContent  = `追加导入 (${total})`;
+  importReplaceBtn.textContent = `覆盖名单 (${total})`;
+
+  if (missing) {
+    importSummaryEl.classList.add('error');
+    importSummaryEl.textContent = `识别到 ${total} 名学生 · 还有 ${missing} 人未选择小组，请分别为他们选择组别${suffix}`;
+    importAppendBtn.disabled = true;
+    importReplaceBtn.disabled = true;
+    return;
+  }
+
+  importSummaryEl.classList.remove('error');
+  importSummaryEl.textContent = `识别到 ${total} 名学生 · ${groupCnt} 个小组${suffix}`;
+  importAppendBtn.disabled = false;
+  importReplaceBtn.disabled = false;
+}
+
+function renderImportPreview(data) {
+  importMeta = data;
+  importParsed = (data.list || []).map(s => ({
+    name: s.name,
+    group: GROUP_PRESETS.includes(s.group) ? s.group : '',
+    rawGroup: s.rawGroup || ''
+  }));
+
+  if (!importParsed.length) {
     importSummaryEl.textContent = '没有识别到学生姓名，请检查文件内容或改用模板格式';
     importSummaryEl.classList.add('error');
     importPreviewEl.classList.remove('show');
@@ -6045,27 +6619,22 @@ function renderImportPreview(data) {
     return;
   }
 
-  const extra = [];
-  if (data.dup) extra.push(`跳过重复 ${data.dup} 人`);
-  if (data.invalid) extra.push(`跳过无效 ${data.invalid} 行`);
-
-  importSummaryEl.classList.remove('error');
-  importSummaryEl.textContent = `识别到 ${data.list.length} 名学生 · ${data.groups.length} 个小组`
-    + (extra.length ? `（${extra.join('，')}）` : '');
-
-  importPreviewEl.innerHTML = data.groups.map(g => `
-    <div class="import-group">
-      <span class="import-gtag">${escapeHtml(g.name)} · ${g.list.length} 人</span>
-      <span class="import-gnames">${g.list.map(escapeHtml).join('、')}</span>
-    </div>
-  `).join('');
-  importPreviewEl.classList.add('show');
-
-  importAppendBtn.textContent = `追加导入 (${data.list.length})`;
-  importReplaceBtn.textContent = `覆盖名单 (${data.list.length})`;
-  importAppendBtn.disabled = false;
-  importReplaceBtn.disabled = false;
+  paintImportPreview();
 }
+
+/* 未识别小组：为每位学生单独指定组别 */
+importPreviewEl.addEventListener('change', e => {
+  const sel = e.target.closest('.import-group-select');
+  if (!sel) return;
+
+  const name = sel.dataset.name || '';
+  const val = sel.value;
+  const target = importParsed.find(s => s.name === name);
+  if (!target) return;
+  target.group = GROUP_PRESETS.includes(val) ? val : '';
+
+  paintImportPreview();
+});
 
 function ensureImportGroups(list) {
   list.forEach(s => {
@@ -6089,8 +6658,8 @@ function importFileError(file) {
   if (/\.xls$/.test(name)) {
     return '暂不支持旧版 .xls，请在 Excel 中「另存为」.xlsx 或 CSV 后再导入';
   }
-  if (!/\.(xlsx|csv|txt)$/.test(name)) {
-    return '只支持 .xlsx、.csv 或 .txt 文件';
+  if (!/\.(xlsx|docx|doc|csv|txt)$/.test(name)) {
+    return '只支持 .docx、.xlsx、.doc、.csv 或 .txt 文件';
   }
   if (file.size > IMPORT_MAX_SIZE) {
     return '文件超过 20 MB，请精简名单后再导入';
@@ -6101,6 +6670,7 @@ function importFileError(file) {
 function resetImportUI() {
   importFileInput.value = '';
   importParsed = [];
+  importMeta = null;
   importFileMeta.textContent = '';
   importFileMeta.classList.remove('show');
   importDrop.classList.remove('loading', 'dragover');
@@ -6117,6 +6687,7 @@ function resetImportUI() {
 
 function importFail(msg) {
   importParsed = [];
+  importMeta = null;
   importSummaryEl.textContent = msg;
   importSummaryEl.classList.add('error');
   importPreviewEl.classList.remove('show');
@@ -6203,6 +6774,10 @@ importModal.addEventListener('drop', e => e.preventDefault());
 
 importAppendBtn.addEventListener('click', () => {
   if (!importParsed.length) return;
+  if (importParsed.some(s => !GROUP_PRESETS.includes(s.group))) {
+    showToast('请先为未指定小组的学生选择组别');
+    return;
+  }
 
   const existing = new Set(roster.map(s => s.name));
   let added = 0;
@@ -6228,6 +6803,10 @@ importAppendBtn.addEventListener('click', () => {
 
 importReplaceBtn.addEventListener('click', () => {
   if (!importParsed.length) return;
+  if (importParsed.some(s => !GROUP_PRESETS.includes(s.group))) {
+    showToast('请先为未指定小组的学生选择组别');
+    return;
+  }
 
   askConfirm(
     '覆盖名单',
