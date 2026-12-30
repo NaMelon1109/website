@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
+<!-- saved from url=(0038)https://namelon1109.pages.dev/index-v3 -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>高一17班 · 课堂助手 V3.0</title>
 <style>
@@ -3351,10 +3351,10 @@
 
     <nav class="tabs">
       <button class="tab active" data-tab="overview"><span class="tab-ico">📈</span>班级总览</button>
-      <button class="tab"        data-tab="picker"><span class="tab-ico">🎲</span>随机点名</button>
-      <button class="tab"        data-tab="meter"><span class="tab-ico">🔊</span>音量监测</button>
-      <button class="tab"        data-tab="tree"><span class="tab-ico">🌳</span>声音之树</button>
-      <button class="tab"        data-tab="selfcheck"><span class="tab-ico">✅</span>背书登记</button>
+      <button class="tab" data-tab="picker"><span class="tab-ico">🎲</span>随机点名</button>
+      <button class="tab" data-tab="meter"><span class="tab-ico">🔊</span>音量监测</button>
+      <button class="tab" data-tab="tree"><span class="tab-ico">🌳</span>声音之树</button>
+      <button class="tab" data-tab="selfcheck"><span class="tab-ico">✅</span>背书登记</button>
       <button class="tab locked" data-tab="score"><span class="tab-ico">📊</span>小组积分</button>
       <button class="tab locked" data-tab="conduct"><span class="tab-ico">🏆</span>操行分</button>
       <button class="tab locked" data-tab="recite"><span class="tab-ico">📖</span>背书任务</button>
@@ -3362,7 +3362,7 @@
     </nav>
 
     <div class="side-foot">
-      <span class="clock" id="clock">--</span>
+      <span class="clock" id="clock" title="星期三">12月30日 09:48</span>
       <div class="side-actions">
         <button class="head-btn" id="dataCodeBtn" title="数据备份（JSON 文件）" aria-label="数据备份">💾</button>
         <button class="head-btn" id="fsBtn" title="切换全屏" aria-label="切换全屏">⛶</button>
@@ -3378,7 +3378,7 @@
         <p class="page-sub" id="pageSub">数据看板 · 今日课堂状态</p>
       </div>
       <div class="head-right">
-        <span class="pill" id="todayPill">📅 今天</span>
+        <span class="pill" id="todayPill">📅 12月30日 星期三</span>
       </div>
     </header>
 
@@ -3388,7 +3388,7 @@
           <div class="hero-left">
             <span class="hero-kicker">今日课堂</span>
             <h1>高一<span class="accent">(17)</span>班 · 总览</h1>
-            <p class="hero-sub" id="dashDate">--</p>
+            <p class="hero-sub" id="dashDate">2026 年 12 月 30 日 · 星期三</p>
           </div>
           <div class="hero-actions">
             <button class="btn btn-start" id="dashQuickRoll">🎲 立即点名</button>
@@ -3399,15 +3399,15 @@
         <div class="stat-grid">
           <div class="stat-card">
             <span class="stat-icon">👥</span>
-            <div><b id="statStudents">0</b><small>班级人数</small></div>
+            <div><b id="statStudents">58</b><small>班级人数</small></div>
           </div>
           <div class="stat-card">
             <span class="stat-icon">🧩</span>
-            <div><b id="statGroups">0</b><small>小组数量</small></div>
+            <div><b id="statGroups">6</b><small>小组数量</small></div>
           </div>
           <div class="stat-card">
             <span class="stat-icon">🏆</span>
-            <div><b id="statAvg">0</b><small>平均操行分</small></div>
+            <div><b id="statAvg">129.7</b><small>平均操行分</small></div>
           </div>
           <div class="stat-card">
             <span class="stat-icon">🌳</span>
@@ -3419,17 +3419,88 @@
           <div class="card dash-card">
             <div class="dash-head">
               <h2>小组积分排行</h2>
-              <span class="dash-badge" id="dashTotal">总分 0</span>
+              <span class="dash-badge" id="dashTotal">总分 45.5</span>
             </div>
-            <div class="rank-list" id="dashRankList"></div>
+            <div class="rank-list" id="dashRankList">
+            <div class="rank-row">
+              <span class="rank-no">1</span>
+              <span class="rank-name" title="二组">二组</span>
+              <span class="rank-bar"><i style="width:100%"></i></span>
+              <span class="rank-val">12</span>
+            </div>
+            <div class="rank-row">
+              <span class="rank-no">2</span>
+              <span class="rank-name" title="四组">四组</span>
+              <span class="rank-bar"><i style="width:75%"></i></span>
+              <span class="rank-val">9</span>
+            </div>
+            <div class="rank-row">
+              <span class="rank-no">3</span>
+              <span class="rank-name" title="一组">一组</span>
+              <span class="rank-bar"><i style="width:62.5%"></i></span>
+              <span class="rank-val">7.5</span>
+            </div>
+            <div class="rank-row">
+              <span class="rank-no">4</span>
+              <span class="rank-name" title="六组">六组</span>
+              <span class="rank-bar"><i style="width:54.166666666666664%"></i></span>
+              <span class="rank-val">6.5</span>
+            </div>
+            <div class="rank-row">
+              <span class="rank-no">5</span>
+              <span class="rank-name" title="三组">三组</span>
+              <span class="rank-bar"><i style="width:45.83333333333333%"></i></span>
+              <span class="rank-val">5.5</span>
+            </div>
+            <div class="rank-row">
+              <span class="rank-no">6</span>
+              <span class="rank-name" title="五组">五组</span>
+              <span class="rank-bar"><i style="width:41.66666666666667%"></i></span>
+              <span class="rank-val">5</span>
+            </div></div>
           </div>
 
           <div class="card dash-card">
             <div class="dash-head">
               <h2>操行分分布</h2>
-              <span class="dash-badge" id="dashKingCount">王者 0 人</span>
+              <span class="dash-badge" id="dashKingCount">王者 36 人</span>
             </div>
-            <div class="dist-list" id="dashDistList"></div>
+            <div class="dist-list" id="dashDistList">
+      <div class="dist-row">
+        <span class="dist-name">青铜</span>
+        <span class="dist-bar"><i style="width:2.7777777777777777%"></i></span>
+        <span class="dist-val">1</span>
+      </div>
+      <div class="dist-row">
+        <span class="dist-name">白银</span>
+        <span class="dist-bar"><i style="width:2.7777777777777777%"></i></span>
+        <span class="dist-val">1</span>
+      </div>
+      <div class="dist-row">
+        <span class="dist-name">黄金</span>
+        <span class="dist-bar"><i style="width:2.7777777777777777%"></i></span>
+        <span class="dist-val">1</span>
+      </div>
+      <div class="dist-row">
+        <span class="dist-name">铂金</span>
+        <span class="dist-bar"><i style="width:13.88888888888889%"></i></span>
+        <span class="dist-val">5</span>
+      </div>
+      <div class="dist-row">
+        <span class="dist-name">钻石</span>
+        <span class="dist-bar"><i style="width:11.11111111111111%"></i></span>
+        <span class="dist-val">4</span>
+      </div>
+      <div class="dist-row">
+        <span class="dist-name">星耀</span>
+        <span class="dist-bar"><i style="width:27.77777777777778%"></i></span>
+        <span class="dist-val">10</span>
+      </div>
+      <div class="dist-row">
+        <span class="dist-name">王者</span>
+        <span class="dist-bar"><i style="width:100%"></i></span>
+        <span class="dist-val">36</span>
+      </div></div>
           </div>
         </div>
 
@@ -3437,9 +3508,24 @@
           <div class="card dash-card">
             <div class="dash-head">
               <h2>背书任务进度</h2>
-              <span class="dash-badge" id="dashReciteRate">暂无任务</span>
+              <span class="dash-badge" id="dashReciteRate">平均 48%</span>
             </div>
-            <div class="dist-list" id="dashReciteList"></div>
+            <div class="dist-list" id="dashReciteList">
+        <div class="dist-row" title="鹊桥仙（已结算）">
+          <span class="dist-name">语文</span>
+          <span class="dist-bar"><i style="width:95%;background:var(--mint)"></i></span>
+          <span class="dist-val">95%</span>
+        </div>
+          <div class="dist-row">
+            <span class="dist-name">英语</span>
+            <span class="dist-bar"><i style="width:0%"></i></span>
+            <span class="dist-val">—</span>
+          </div>
+        <div class="dist-row" title="5.2背诵">
+          <span class="dist-name">生物</span>
+          <span class="dist-bar"><i style="width:0%;background:var(--mint)"></i></span>
+          <span class="dist-val">0%</span>
+        </div></div>
           </div>
 
           <div class="card dash-card">
@@ -3447,8 +3533,38 @@
               <h2>作业情况</h2>
               <span class="dash-badge" id="dashHwCount">今日 0 条</span>
             </div>
-            <div class="dist-list" id="dashHwList"></div>
-            <div class="dash-hw-logs" id="dashHwRecent"></div>
+            <div class="dist-list" id="dashHwList">
+        <div class="dist-row" title="今日暂无记录">
+          <span class="dist-name">语文</span>
+          <span class="dist-bar"><i style="width:0%;background:var(--sky)"></i></span>
+          <span class="dist-val">—</span>
+        </div>
+        <div class="dist-row" title="今日暂无记录">
+          <span class="dist-name">数学</span>
+          <span class="dist-bar"><i style="width:0%;background:var(--sky)"></i></span>
+          <span class="dist-val">—</span>
+        </div>
+        <div class="dist-row" title="今日暂无记录">
+          <span class="dist-name">英语</span>
+          <span class="dist-bar"><i style="width:0%;background:var(--sky)"></i></span>
+          <span class="dist-val">—</span>
+        </div>
+        <div class="dist-row" title="今日暂无记录">
+          <span class="dist-name">生物</span>
+          <span class="dist-bar"><i style="width:0%;background:var(--sky)"></i></span>
+          <span class="dist-val">—</span>
+        </div>
+        <div class="dist-row" title="今日暂无记录">
+          <span class="dist-name">物理</span>
+          <span class="dist-bar"><i style="width:0%;background:var(--sky)"></i></span>
+          <span class="dist-val">—</span>
+        </div>
+        <div class="dist-row" title="今日暂无记录">
+          <span class="dist-name">化学</span>
+          <span class="dist-bar"><i style="width:0%;background:var(--sky)"></i></span>
+          <span class="dist-val">—</span>
+        </div></div>
+            <div class="dash-hw-logs" id="dashHwRecent"><div class="dist-empty">还没有作业记录</div></div>
           </div>
         </div>
 
@@ -3457,7 +3573,7 @@
             <h2>最近点名</h2>
             <button class="mini-btn" id="dashClearHistory">清空记录</button>
           </div>
-          <div class="history-list" id="dashHistory"></div>
+          <div class="history-list" id="dashHistory"><span class="history-empty">还没有点名记录，去「随机点名」抽一位吧</span></div>
         </div>
       </div>
     </section>
@@ -3473,11 +3589,11 @@
 
       <div class="buttons">
         <button class="btn btn-start" id="startBtn">开始</button>
-        <button class="btn btn-stop"  id="stopBtn" disabled>停止</button>
+        <button class="btn btn-stop" id="stopBtn" disabled="">停止</button>
         <button class="btn btn-reset" id="resetBtn">重置</button>
       </div>
 
-      <p class="status" id="status"></p>
+      <p class="status" id="status">共 58 名学生 · 按空格键也可开始 / 停止</p>
 
       <div class="called-list" id="calledList" style="display: none;">
         <div class="called-list-head">
@@ -3506,7 +3622,7 @@
           <div class="meter-bar-wrap">
             <div class="meter-bar" id="meterBar"></div>
             <div class="meter-peak" id="meterPeak"></div>
-            <div class="meter-threshold-line" id="meterThresholdLine"></div>
+            <div class="meter-threshold-line" id="meterThresholdLine" style="left: 75%;"></div>
           </div>
           <div class="meter-scale">
             <span>安静</span>
@@ -3524,7 +3640,7 @@
             <span>报警阈值</span>
           </div>
           <div class="alarm-slider-wrap">
-            <input type="range" class="alarm-slider" id="alarmSlider" min="40" max="100" step="1" value="75" />
+            <input type="range" class="alarm-slider" id="alarmSlider" min="40" max="100" step="1" value="75">
             <span class="alarm-threshold-value" id="alarmThresholdValue">75 / 100</span>
           </div>
         </div>
@@ -3543,7 +3659,7 @@
 
       <div class="meter-actions">
         <button class="btn btn-meter-start" id="meterStartBtn">开始检测</button>
-        <button class="btn btn-meter-stop"  id="meterStopBtn" disabled>停止检测</button>
+        <button class="btn btn-meter-stop" id="meterStopBtn" disabled="">停止检测</button>
       </div>
 
       <p class="meter-tip">
@@ -3560,8 +3676,62 @@
       </div>
 
       <div class="tree-stage-wrap">
-        <div class="tree-svg-container" id="treeSvg"></div>
-        <div class="tree-stage-badge" id="treeStageBadge">🌰 种子</div>
+        <div class="tree-svg-container" id="treeSvg">
+    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+      <defs>
+        <lineargradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#4a2f1a"></stop>
+          <stop offset="45%" stop-color="#7a4f2a"></stop>
+          <stop offset="100%" stop-color="#3a2412"></stop>
+        </lineargradient>
+        <radialgradient id="crownA" cx="38%" cy="32%">
+          <stop offset="0%" stop-color="#bef264"></stop>
+          <stop offset="55%" stop-color="#65a30d"></stop>
+          <stop offset="100%" stop-color="#3f6212"></stop>
+        </radialgradient>
+        <radialgradient id="crownB" cx="42%" cy="38%">
+          <stop offset="0%" stop-color="#86efac"></stop>
+          <stop offset="55%" stop-color="#16a34a"></stop>
+          <stop offset="100%" stop-color="#14532d"></stop>
+        </radialgradient>
+        <radialgradient id="crownC" cx="35%" cy="30%">
+          <stop offset="0%" stop-color="#d9f99d"></stop>
+          <stop offset="50%" stop-color="#84cc16"></stop>
+          <stop offset="100%" stop-color="#365314"></stop>
+        </radialgradient>
+        <radialgradient id="skyGlow" cx="50%" cy="60%">
+          <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.6"></stop>
+          <stop offset="100%" stop-color="#fef3c7" stop-opacity="0"></stop>
+        </radialgradient>
+      </defs>
+
+      <circle cx="200" cy="200" r="190" fill="url(#skyGlow)"></circle>
+
+      <ellipse cx="200" cy="384" rx="120" ry="18" fill="#a78a6a" opacity="0.35"></ellipse>
+      <ellipse cx="200" cy="378" rx="100" ry="11" fill="#84cc16" opacity="0.28"></ellipse>
+
+      <path d="
+    M 198.5 372
+    C 196.5 369.9,
+      197.55 367.8,
+      199.55 366
+    Q 200 361 200.45 366
+    C 202.45 367.8,
+      203.5 369.9,
+      201.5 372
+    Z
+  " fill="url(#trunkGrad)" stroke="#2a1a0e" stroke-width="1"></path>
+      
+
+      
+
+      
+      
+      
+      
+    </svg>
+  </div>
+        <div class="tree-stage-badge" id="treeStageBadge" style="color: rgb(161, 98, 7);">🌰 种子</div>
       </div>
 
       <div class="tree-bars">
@@ -3581,11 +3751,11 @@
         </div>
       </div>
 
-      <div class="tree-stage-track" id="treeStageTrack"></div>
+      <div class="tree-stage-track" id="treeStageTrack"><span class="stage-chip active" style="background: linear-gradient(135deg, #a16207ee, #a16207); color: white; border-color: transparent;">🌰 种子</span><span class="stage-chip " style="">🌱 小苗</span><span class="stage-chip " style="">🌿 小树</span><span class="stage-chip " style="">🌳 大树</span><span class="stage-chip " style="">🌸 开花</span><span class="stage-chip " style="">🍎 结果</span></div>
 
       <div class="tree-actions">
         <button class="btn btn-tree-start" id="treeStartBtn">开始检测</button>
-        <button class="btn btn-tree-stop"  id="treeStopBtn" disabled>停止检测</button>
+        <button class="btn btn-tree-stop" id="treeStopBtn" disabled="">停止检测</button>
         <button class="btn btn-tree-reset" id="treeResetBtn">重置成长</button>
       </div>
 
@@ -3600,19 +3770,61 @@
     <div class="card recite-card">
       <div class="recite-head">
         <h2>学生自主背书登记</h2>
-        <span class="recite-sub" id="selfcheckSub">点自己的名字登记已背</span>
+        <span class="recite-sub" id="selfcheckSub">语文 · 鹊桥仙</span>
       </div>
 
-      <div class="subject-tabs" id="selfcheckSubjects"></div>
+      <div class="subject-tabs" id="selfcheckSubjects"><button type="button" class="subject-tab active" data-subject="语文">语文</button><button type="button" class="subject-tab" data-subject="英语">英语</button><button type="button" class="subject-tab" data-subject="生物">生物</button></div>
 
       <div class="toolbar">
-        <select class="task-select" id="selfcheckTaskSelect" aria-label="选择背书任务"></select>
+        <select class="task-select" id="selfcheckTaskSelect" aria-label="选择背书任务"><option value="tmxwsauzrmxta" selected="">鹊桥仙（已结算）</option><option value="tmxwsaf79d81f">虞美人（已结算）</option><option value="tmxws9sblji8s">涉江采芙蓉（已结算）</option><option value="tmxws8wkurhnl">静女（已结算）</option></select>
         <span class="recite-hint">无需密码 · 点自己的名字登记，老师仍可在「背书任务」中调整</span>
       </div>
 
-      <div class="recite-summary" id="selfcheckSummary">请选择任务后登记</div>
+      <div class="recite-summary" id="selfcheckSummary">已背 55/58 · 完成率 95% · 截止 2026-12-25（已截止） · 该任务已结算，登记仅作记录</div>
 
-      <div id="selfcheckBoard"></div>
+      <div id="selfcheckBoard">
+      <div class="rc-group">
+        <div class="rc-group-head">
+          <span class="rc-group-name">一组</span>
+          <span class="rc-group-count">已背 10/10</span>
+        </div>
+        <div class="rc-chips"><button type="button" class="rc-chip st-done" data-self="付程" title="付程 · 已登记">付程</button><button type="button" class="rc-chip st-done" data-self="文卓妍" title="文卓妍 · 已登记">文卓妍</button><button type="button" class="rc-chip st-done" data-self="甘雨彤" title="甘雨彤 · 已登记">甘雨彤</button><button type="button" class="rc-chip st-done" data-self="黄梓晨浩" title="黄梓晨浩 · 已登记">黄梓晨浩</button><button type="button" class="rc-chip st-done" data-self="黄诗悦" title="黄诗悦 · 已登记">黄诗悦</button><button type="button" class="rc-chip st-done" data-self="李美雪" title="李美雪 · 已登记">李美雪</button><button type="button" class="rc-chip st-done" data-self="金羽霏" title="金羽霏 · 已登记">金羽霏</button><button type="button" class="rc-chip st-done" data-self="张璐珈" title="张璐珈 · 已登记">张璐珈</button><button type="button" class="rc-chip st-done" data-self="陈沛涵" title="陈沛涵 · 已登记">陈沛涵</button><button type="button" class="rc-chip st-done" data-self="陈诺" title="陈诺 · 已登记">陈诺</button></div>
+      </div>
+      <div class="rc-group">
+        <div class="rc-group-head">
+          <span class="rc-group-name">二组</span>
+          <span class="rc-group-count">已背 11/11</span>
+        </div>
+        <div class="rc-chips"><button type="button" class="rc-chip st-done" data-self="陈林宇" title="陈林宇 · 已登记">陈林宇</button><button type="button" class="rc-chip st-done" data-self="钟炜业" title="钟炜业 · 已登记">钟炜业</button><button type="button" class="rc-chip st-done" data-self="彭汪钰" title="彭汪钰 · 已登记">彭汪钰</button><button type="button" class="rc-chip st-done" data-self="李泽鑫" title="李泽鑫 · 已登记">李泽鑫</button><button type="button" class="rc-chip st-done" data-self="黎依萌" title="黎依萌 · 已登记">黎依萌</button><button type="button" class="rc-chip st-done" data-self="唐昊天" title="唐昊天 · 已登记">唐昊天</button><button type="button" class="rc-chip st-done" data-self="曹俊豪" title="曹俊豪 · 已登记">曹俊豪</button><button type="button" class="rc-chip st-done" data-self="丁博韬" title="丁博韬 · 已登记">丁博韬</button><button type="button" class="rc-chip st-done" data-self="黄智鹏" title="黄智鹏 · 已登记">黄智鹏</button><button type="button" class="rc-chip st-done" data-self="戴梓妍" title="戴梓妍 · 已登记">戴梓妍</button><button type="button" class="rc-chip st-done" data-self="董桦轩" title="董桦轩 · 已登记">董桦轩</button></div>
+      </div>
+      <div class="rc-group">
+        <div class="rc-group-head">
+          <span class="rc-group-name">三组</span>
+          <span class="rc-group-count">已背 8/10</span>
+        </div>
+        <div class="rc-chips"><button type="button" class="rc-chip st-done" data-self="陈知含" title="陈知含 · 已登记">陈知含</button><button type="button" class="rc-chip st-done" data-self="王馨莹" title="王馨莹 · 已登记">王馨莹</button><button type="button" class="rc-chip st-done" data-self="贺锦麟" title="贺锦麟 · 已登记">贺锦麟</button><button type="button" class="rc-chip st-done" data-self="彭浩粱" title="彭浩粱 · 已登记">彭浩粱</button><button type="button" class="rc-chip st-done" data-self="杨晟祺" title="杨晟祺 · 已登记">杨晟祺</button><button type="button" class="rc-chip st-done" data-self="陈徐扬" title="陈徐扬 · 已登记">陈徐扬</button><button type="button" class="rc-chip st-done" data-self="钟赟王梓" title="钟赟王梓 · 已登记">钟赟王梓</button><button type="button" class="rc-chip" data-self="文歆语" title="文歆语 · 点击登记已背">文歆语</button><button type="button" class="rc-chip" data-self="李语菡" title="李语菡 · 点击登记已背">李语菡</button><button type="button" class="rc-chip st-done" data-self="朱煊熠" title="朱煊熠 · 已登记">朱煊熠</button></div>
+      </div>
+      <div class="rc-group">
+        <div class="rc-group-head">
+          <span class="rc-group-name">四组</span>
+          <span class="rc-group-count">已背 8/9</span>
+        </div>
+        <div class="rc-chips"><button type="button" class="rc-chip" data-self="陈昕浩宇" title="陈昕浩宇 · 点击登记已背">陈昕浩宇</button><button type="button" class="rc-chip st-done" data-self="周语桐" title="周语桐 · 已登记">周语桐</button><button type="button" class="rc-chip st-done" data-self="卢丞锐" title="卢丞锐 · 已登记">卢丞锐</button><button type="button" class="rc-chip st-done" data-self="杨紫灵" title="杨紫灵 · 已登记">杨紫灵</button><button type="button" class="rc-chip st-done" data-self="胡紫晗" title="胡紫晗 · 已登记">胡紫晗</button><button type="button" class="rc-chip st-done" data-self="董子恒" title="董子恒 · 已登记">董子恒</button><button type="button" class="rc-chip st-done" data-self="温宇航" title="温宇航 · 已登记">温宇航</button><button type="button" class="rc-chip st-done" data-self="李雨彤" title="李雨彤 · 已登记">李雨彤</button><button type="button" class="rc-chip st-done" data-self="蔡欣妍" title="蔡欣妍 · 已登记">蔡欣妍</button></div>
+      </div>
+      <div class="rc-group">
+        <div class="rc-group-head">
+          <span class="rc-group-name">五组</span>
+          <span class="rc-group-count">已背 9/9</span>
+        </div>
+        <div class="rc-chips"><button type="button" class="rc-chip st-done" data-self="吴蓬勃" title="吴蓬勃 · 已登记">吴蓬勃</button><button type="button" class="rc-chip st-done" data-self="廖雨晗" title="廖雨晗 · 已登记">廖雨晗</button><button type="button" class="rc-chip st-done" data-self="杨鑫易" title="杨鑫易 · 已登记">杨鑫易</button><button type="button" class="rc-chip st-done" data-self="黎静涵" title="黎静涵 · 已登记">黎静涵</button><button type="button" class="rc-chip st-done" data-self="李泽逸" title="李泽逸 · 已登记">李泽逸</button><button type="button" class="rc-chip st-done" data-self="谭嘉琳" title="谭嘉琳 · 已登记">谭嘉琳</button><button type="button" class="rc-chip st-done" data-self="邬宇博" title="邬宇博 · 已登记">邬宇博</button><button type="button" class="rc-chip st-done" data-self="李佳恒" title="李佳恒 · 已登记">李佳恒</button><button type="button" class="rc-chip st-done" data-self="樊哲希" title="樊哲希 · 已登记">樊哲希</button></div>
+      </div>
+      <div class="rc-group">
+        <div class="rc-group-head">
+          <span class="rc-group-name">六组</span>
+          <span class="rc-group-count">已背 9/9</span>
+        </div>
+        <div class="rc-chips"><button type="button" class="rc-chip st-done" data-self="李梓祺" title="李梓祺 · 已登记">李梓祺</button><button type="button" class="rc-chip st-done" data-self="吴雨彤" title="吴雨彤 · 已登记">吴雨彤</button><button type="button" class="rc-chip st-done" data-self="沈逸晨" title="沈逸晨 · 已登记">沈逸晨</button><button type="button" class="rc-chip st-done" data-self="贺楚岩" title="贺楚岩 · 已登记">贺楚岩</button><button type="button" class="rc-chip st-done" data-self="彭梓妮" title="彭梓妮 · 已登记">彭梓妮</button><button type="button" class="rc-chip st-done" data-self="徐皓岩" title="徐皓岩 · 已登记">徐皓岩</button><button type="button" class="rc-chip st-done" data-self="柳政宇" title="柳政宇 · 已登记">柳政宇</button><button type="button" class="rc-chip st-done" data-self="文宫巧儿" title="文宫巧儿 · 已登记">文宫巧儿</button><button type="button" class="rc-chip st-done" data-self="李双羽" title="李双羽 · 已登记">李双羽</button></div>
+      </div></div>
     </div>
   </section>
 
@@ -3620,7 +3832,7 @@
     <div class="card score-card">
       <div class="score-head">
         <h2>小组积分表</h2>
-        <span class="score-sub" id="scoreSub"></span>
+        <span class="score-sub" id="scoreSub">共 6 组 · 总分 45.5</span>
       </div>
 
       <div class="toolbar">
@@ -3636,12 +3848,566 @@
           <div class="confirm-bubble" id="confirmBubble">
             <span>确定清零？</span>
             <button class="yes" id="confirmYes">清零</button>
-            <button class="no"  id="confirmNo">取消</button>
+            <button class="no" id="confirmNo">取消</button>
           </div>
         </div>
       </div>
 
-      <div class="scoreboard" id="scoreboard"></div>
+      <div class="scoreboard" id="scoreboard">
+    <div class="group-card" data-group="一组">
+      <div class="gc-header" style="background: hsl(262 92% 96%); border-bottom-color: hsl(262 60% 82%);">
+        <span class="gc-name" title="双击可重命名">一组</span>
+        <span class="gc-right">
+          <span class="gc-sel-wrap"><select class="gc-sel" title="快速更改小组编号"><option value="一组" selected="">一组</option><option value="二组">二组</option><option value="三组">三组</option><option value="四组">四组</option><option value="五组">五组</option><option value="六组">六组</option></select></span>
+          <span class="gc-score" style="color: hsl(262 72% 42%);">7.5</span>
+        </span>
+      </div>
+      <div class="gc-members">
+    <span>
+      <span class="gcm-name" title="付程 · 125 分 · 王者">付程</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">125</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="文卓妍 · 123 分 · 星耀">文卓妍</span>
+      <span class="gcm-info" style="background:#ece2ff; color:#6d28d9;">
+        <span class="gcm-score">123</span>
+        <span class="gcm-rank">星耀</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="甘雨彤 · 132 分 · 王者">甘雨彤</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">132</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="黄梓晨浩 · 117 分 · 钻石">黄梓晨浩</span>
+      <span class="gcm-info" style="background:#dceaff; color:#1e40af;">
+        <span class="gcm-score">117</span>
+        <span class="gcm-rank">钻石</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="黄诗悦 · 131 分 · 王者">黄诗悦</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">131</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="李美雪 · 122 分 · 星耀">李美雪</span>
+      <span class="gcm-info" style="background:#ece2ff; color:#6d28d9;">
+        <span class="gcm-score">122</span>
+        <span class="gcm-rank">星耀</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="金羽霏 · 144 分 · 王者">金羽霏</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">144</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="张璐珈 · 134 分 · 王者">张璐珈</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">134</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="陈沛涵 · 121 分 · 星耀">陈沛涵</span>
+      <span class="gcm-info" style="background:#ece2ff; color:#6d28d9;">
+        <span class="gcm-score">121</span>
+        <span class="gcm-rank">星耀</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="陈诺 · 114 分 · 铂金">陈诺</span>
+      <span class="gcm-info" style="background:#d6f8f0; color:#0f766e;">
+        <span class="gcm-score">114</span>
+        <span class="gcm-rank">铂金</span>
+      </span>
+    </span>
+  </div>
+      <div class="gc-actions">
+        <button class="gc-btn minus" data-act="minus" title="减少 1 分">−</button>
+        <button class="gc-btn plus" data-act="plus" title="增加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="group-card top" data-group="二组">
+      <div class="gc-header" style="background: hsl(32 92% 96%); border-bottom-color: hsl(32 60% 82%);">
+        <span class="gc-name" title="双击可重命名">二组</span>
+        <span class="gc-right">
+          <span class="gc-sel-wrap"><select class="gc-sel" title="快速更改小组编号"><option value="一组">一组</option><option value="二组" selected="">二组</option><option value="三组">三组</option><option value="四组">四组</option><option value="五组">五组</option><option value="六组">六组</option></select></span>
+          <span class="gc-score" style="color: hsl(32 72% 42%);">12</span>
+        </span>
+      </div>
+      <div class="gc-members">
+    <span>
+      <span class="gcm-name" title="陈林宇 · 125 分 · 王者">陈林宇</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">125</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="钟炜业 · 122 分 · 星耀">钟炜业</span>
+      <span class="gcm-info" style="background:#ece2ff; color:#6d28d9;">
+        <span class="gcm-score">122</span>
+        <span class="gcm-rank">星耀</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="彭汪钰 · 129 分 · 王者">彭汪钰</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">129</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="李泽鑫 · 115 分 · 钻石">李泽鑫</span>
+      <span class="gcm-info" style="background:#dceaff; color:#1e40af;">
+        <span class="gcm-score">115</span>
+        <span class="gcm-rank">钻石</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="黎依萌 · 128 分 · 王者">黎依萌</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">128</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="唐昊天 · 123 分 · 星耀">唐昊天</span>
+      <span class="gcm-info" style="background:#ece2ff; color:#6d28d9;">
+        <span class="gcm-score">123</span>
+        <span class="gcm-rank">星耀</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="曹俊豪 · 127 分 · 王者">曹俊豪</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">127</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="丁博韬 · 125 分 · 王者">丁博韬</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">125</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="黄智鹏 · 140 分 · 王者">黄智鹏</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">140</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="戴梓妍 · 170 分 · 王者">戴梓妍</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">170</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="董桦轩 · 136 分 · 王者">董桦轩</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">136</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  </div>
+      <div class="gc-actions">
+        <button class="gc-btn minus" data-act="minus" title="减少 1 分">−</button>
+        <button class="gc-btn plus" data-act="plus" title="增加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="group-card" data-group="三组">
+      <div class="gc-header" style="background: hsl(330 92% 96%); border-bottom-color: hsl(330 60% 82%);">
+        <span class="gc-name" title="双击可重命名">三组</span>
+        <span class="gc-right">
+          <span class="gc-sel-wrap"><select class="gc-sel" title="快速更改小组编号"><option value="一组">一组</option><option value="二组">二组</option><option value="三组" selected="">三组</option><option value="四组">四组</option><option value="五组">五组</option><option value="六组">六组</option></select></span>
+          <span class="gc-score" style="color: hsl(330 72% 42%);">5.5</span>
+        </span>
+      </div>
+      <div class="gc-members">
+    <span>
+      <span class="gcm-name" title="陈知含 · 136 分 · 王者">陈知含</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">136</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="王馨莹 · 139 分 · 王者">王馨莹</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">139</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="贺锦麟 · 135 分 · 王者">贺锦麟</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">135</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="彭浩粱 · 127 分 · 王者">彭浩粱</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">127</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="杨晟祺 · 143 分 · 王者">杨晟祺</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">143</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="陈徐扬 · 140 分 · 王者">陈徐扬</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">140</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="钟赟王梓 · 143 分 · 王者">钟赟王梓</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">143</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="文歆语 · 120 分 · 星耀">文歆语</span>
+      <span class="gcm-info" style="background:#ece2ff; color:#6d28d9;">
+        <span class="gcm-score">120</span>
+        <span class="gcm-rank">星耀</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="李语菡 · 91 分 · 青铜">李语菡</span>
+      <span class="gcm-info" style="background:#f6e7d3; color:#7c4a1e;">
+        <span class="gcm-score">91</span>
+        <span class="gcm-rank">青铜</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="朱煊熠 · 142 分 · 王者">朱煊熠</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">142</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  </div>
+      <div class="gc-actions">
+        <button class="gc-btn minus" data-act="minus" title="减少 1 分">−</button>
+        <button class="gc-btn plus" data-act="plus" title="增加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="group-card" data-group="四组">
+      <div class="gc-header" style="background: hsl(160 92% 96%); border-bottom-color: hsl(160 60% 82%);">
+        <span class="gc-name" title="双击可重命名">四组</span>
+        <span class="gc-right">
+          <span class="gc-sel-wrap"><select class="gc-sel" title="快速更改小组编号"><option value="一组">一组</option><option value="二组">二组</option><option value="三组">三组</option><option value="四组" selected="">四组</option><option value="五组">五组</option><option value="六组">六组</option></select></span>
+          <span class="gc-score" style="color: hsl(160 72% 42%);">9</span>
+        </span>
+      </div>
+      <div class="gc-members">
+    <span>
+      <span class="gcm-name" title="陈昕浩宇 · 117 分 · 钻石">陈昕浩宇</span>
+      <span class="gcm-info" style="background:#dceaff; color:#1e40af;">
+        <span class="gcm-score">117</span>
+        <span class="gcm-rank">钻石</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="周语桐 · 124 分 · 星耀">周语桐</span>
+      <span class="gcm-info" style="background:#ece2ff; color:#6d28d9;">
+        <span class="gcm-score">124</span>
+        <span class="gcm-rank">星耀</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="卢丞锐 · 122 分 · 星耀">卢丞锐</span>
+      <span class="gcm-info" style="background:#ece2ff; color:#6d28d9;">
+        <span class="gcm-score">122</span>
+        <span class="gcm-rank">星耀</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="杨紫灵 · 135 分 · 王者">杨紫灵</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">135</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="胡紫晗 · 135 分 · 王者">胡紫晗</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">135</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="董子恒 · 115 分 · 钻石">董子恒</span>
+      <span class="gcm-info" style="background:#dceaff; color:#1e40af;">
+        <span class="gcm-score">115</span>
+        <span class="gcm-rank">钻石</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="温宇航 · 111 分 · 铂金">温宇航</span>
+      <span class="gcm-info" style="background:#d6f8f0; color:#0f766e;">
+        <span class="gcm-score">111</span>
+        <span class="gcm-rank">铂金</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="李雨彤 · 134 分 · 王者">李雨彤</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">134</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="蔡欣妍 · 104 分 · 白银">蔡欣妍</span>
+      <span class="gcm-info" style="background:#e9eff6; color:#475569;">
+        <span class="gcm-score">104</span>
+        <span class="gcm-rank">白银</span>
+      </span>
+    </span>
+  </div>
+      <div class="gc-actions">
+        <button class="gc-btn minus" data-act="minus" title="减少 1 分">−</button>
+        <button class="gc-btn plus" data-act="plus" title="增加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="group-card" data-group="五组">
+      <div class="gc-header" style="background: hsl(189 92% 96%); border-bottom-color: hsl(189 60% 82%);">
+        <span class="gc-name" title="双击可重命名">五组</span>
+        <span class="gc-right">
+          <span class="gc-sel-wrap"><select class="gc-sel" title="快速更改小组编号"><option value="一组">一组</option><option value="二组">二组</option><option value="三组">三组</option><option value="四组">四组</option><option value="五组" selected="">五组</option><option value="六组">六组</option></select></span>
+          <span class="gc-score" style="color: hsl(189 72% 42%);">5</span>
+        </span>
+      </div>
+      <div class="gc-members">
+    <span>
+      <span class="gcm-name" title="吴蓬勃 · 114 分 · 铂金">吴蓬勃</span>
+      <span class="gcm-info" style="background:#d6f8f0; color:#0f766e;">
+        <span class="gcm-score">114</span>
+        <span class="gcm-rank">铂金</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="廖雨晗 · 140 分 · 王者">廖雨晗</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">140</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="杨鑫易 · 125 分 · 王者">杨鑫易</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">125</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="黎静涵 · 148 分 · 王者">黎静涵</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">148</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="李泽逸 · 105 分 · 黄金">李泽逸</span>
+      <span class="gcm-info" style="background:#fef4cc; color:#92670a;">
+        <span class="gcm-score">105</span>
+        <span class="gcm-rank">黄金</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="谭嘉琳 · 133 分 · 王者">谭嘉琳</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">133</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="邬宇博 · 121 分 · 星耀">邬宇博</span>
+      <span class="gcm-info" style="background:#ece2ff; color:#6d28d9;">
+        <span class="gcm-score">121</span>
+        <span class="gcm-rank">星耀</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="李佳恒 · 114 分 · 铂金">李佳恒</span>
+      <span class="gcm-info" style="background:#d6f8f0; color:#0f766e;">
+        <span class="gcm-score">114</span>
+        <span class="gcm-rank">铂金</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="樊哲希 · 113 分 · 铂金">樊哲希</span>
+      <span class="gcm-info" style="background:#d6f8f0; color:#0f766e;">
+        <span class="gcm-score">113</span>
+        <span class="gcm-rank">铂金</span>
+      </span>
+    </span>
+  </div>
+      <div class="gc-actions">
+        <button class="gc-btn minus" data-act="minus" title="减少 1 分">−</button>
+        <button class="gc-btn plus" data-act="plus" title="增加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="group-card" data-group="六组">
+      <div class="gc-header" style="background: hsl(217 92% 96%); border-bottom-color: hsl(217 60% 82%);">
+        <span class="gc-name" title="双击可重命名">六组</span>
+        <span class="gc-right">
+          <span class="gc-sel-wrap"><select class="gc-sel" title="快速更改小组编号"><option value="一组">一组</option><option value="二组">二组</option><option value="三组">三组</option><option value="四组">四组</option><option value="五组">五组</option><option value="六组" selected="">六组</option></select></span>
+          <span class="gc-score" style="color: hsl(217 72% 42%);">6.5</span>
+        </span>
+      </div>
+      <div class="gc-members">
+    <span>
+      <span class="gcm-name" title="李梓祺 · 135 分 · 王者">李梓祺</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">135</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="吴雨彤 · 128 分 · 王者">吴雨彤</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">128</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="沈逸晨 · 140 分 · 王者">沈逸晨</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">140</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="贺楚岩 · 142 分 · 王者">贺楚岩</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">142</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="彭梓妮 · 120 分 · 星耀">彭梓妮</span>
+      <span class="gcm-info" style="background:#ece2ff; color:#6d28d9;">
+        <span class="gcm-score">120</span>
+        <span class="gcm-rank">星耀</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="徐皓岩 · 152 分 · 王者">徐皓岩</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">152</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="柳政宇 · 171 分 · 王者">柳政宇</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">171</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="文宫巧儿 · 160 分 · 王者">文宫巧儿</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">160</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  
+    <span>
+      <span class="gcm-name" title="李双羽 · 148 分 · 王者">李双羽</span>
+      <span class="gcm-info" style="background:#ffe9d2; color:#b91c1c;">
+        <span class="gcm-score">148</span>
+        <span class="gcm-rank">王者</span>
+      </span>
+    </span>
+  </div>
+      <div class="gc-actions">
+        <button class="gc-btn minus" data-act="minus" title="减少 1 分">−</button>
+        <button class="gc-btn plus" data-act="plus" title="增加 1 分">+</button>
+      </div>
+    </div>
+  </div>
     </div>
   </section>
 
@@ -3649,10 +4415,10 @@
     <div class="card conduct-card">
       <div class="conduct-head">
         <h2>个人操行分管理</h2>
-        <span class="conduct-sub" id="conductSub"></span>
+        <span class="conduct-sub" id="conductSub">58 人 · 平均 129.7 分 · 王者 36 人</span>
       </div>
 
-      <div class="rank-legend" id="rankLegend"></div>
+      <div class="rank-legend" id="rankLegend"><span class="rank-chip rank-bronze">青铜 <small>&lt;100</small></span><span class="rank-chip rank-silver">白银 <small>100-104</small></span><span class="rank-chip rank-gold">黄金 <small>105-109</small></span><span class="rank-chip rank-platinum">铂金 <small>110-114</small></span><span class="rank-chip rank-diamond">钻石 <small>115-119</small></span><span class="rank-chip rank-star">星耀 <small>120-124</small></span><span class="rank-chip rank-king">王者 <small>≥125</small></span></div>
 
       <div class="toolbar">
         <button class="tool-btn ghost" id="sortConductBtn">排序：座位表</button>
@@ -3662,7 +4428,747 @@
       </div>
       <p class="conduct-hint">拖动学生卡片到其他小组即可换组 · 触屏可长按后拖动</p>
 
-      <div class="seating-board" id="seatingBoard"></div>
+      <div class="seating-board" id="seatingBoard">
+    <div class="seat-group" data-group="一组">
+      <div class="sg-label" style="background: linear-gradient(135deg, hsl(262 68% 56%), hsl(262 72% 44%))">一组<span class="sg-count">10 人</span></div>
+      <div class="sg-mvp-slot">
+    <div class="group-mvp" style="--hue:262">
+      <div class="mvp-left">
+        <div class="mvp-tag">👑 组内最高分</div>
+        <div class="mvp-name" title="金羽霏">金羽霏</div>
+      </div>
+      <div class="mvp-right">
+        <span class="mvp-score">144</span>
+        <span class="mvp-rank">王者</span>
+      </div>
+    </div>
+  </div>
+      <div class="sg-grid">
+    <div class="seat rank-king size-6" data-key="付程">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="付程 · 王者">付程</div>
+      <div class="seat-score">125</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-star size-5" data-key="文卓妍">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="文卓妍 · 星耀">文卓妍</div>
+      <div class="seat-score">123</div>
+      <div class="seat-rank">星耀</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="甘雨彤">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="甘雨彤 · 王者">甘雨彤</div>
+      <div class="seat-score">132</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-diamond size-4" data-key="黄梓晨浩">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="黄梓晨浩 · 钻石">黄梓晨浩</div>
+      <div class="seat-score">117</div>
+      <div class="seat-rank">钻石</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="黄诗悦">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="黄诗悦 · 王者">黄诗悦</div>
+      <div class="seat-score">131</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-star size-5" data-key="李美雪">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="李美雪 · 星耀">李美雪</div>
+      <div class="seat-score">122</div>
+      <div class="seat-rank">星耀</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="金羽霏">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="金羽霏 · 王者">金羽霏</div>
+      <div class="seat-score">144</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="张璐珈">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="张璐珈 · 王者">张璐珈</div>
+      <div class="seat-score">134</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-star size-5" data-key="陈沛涵">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="陈沛涵 · 星耀">陈沛涵</div>
+      <div class="seat-score">121</div>
+      <div class="seat-rank">星耀</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-platinum size-3" data-key="陈诺">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="陈诺 · 铂金">陈诺</div>
+      <div class="seat-score">114</div>
+      <div class="seat-rank">铂金</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  </div>
+    </div>
+  
+    <div class="seat-group" data-group="二组">
+      <div class="sg-label" style="background: linear-gradient(135deg, hsl(32 68% 56%), hsl(32 72% 44%))">二组<span class="sg-count">11 人</span></div>
+      <div class="sg-mvp-slot">
+    <div class="group-mvp" style="--hue:32">
+      <div class="mvp-left">
+        <div class="mvp-tag">👑 组内最高分</div>
+        <div class="mvp-name" title="戴梓妍">戴梓妍</div>
+      </div>
+      <div class="mvp-right">
+        <span class="mvp-score">170</span>
+        <span class="mvp-rank">王者</span>
+      </div>
+    </div>
+  </div>
+      <div class="sg-grid">
+    <div class="seat rank-king size-6" data-key="陈林宇">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="陈林宇 · 王者">陈林宇</div>
+      <div class="seat-score">125</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-star size-5" data-key="钟炜业">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="钟炜业 · 星耀">钟炜业</div>
+      <div class="seat-score">122</div>
+      <div class="seat-rank">星耀</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="彭汪钰">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="彭汪钰 · 王者">彭汪钰</div>
+      <div class="seat-score">129</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-diamond size-4" data-key="李泽鑫">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="李泽鑫 · 钻石">李泽鑫</div>
+      <div class="seat-score">115</div>
+      <div class="seat-rank">钻石</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="黎依萌">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="黎依萌 · 王者">黎依萌</div>
+      <div class="seat-score">128</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-star size-5" data-key="唐昊天">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="唐昊天 · 星耀">唐昊天</div>
+      <div class="seat-score">123</div>
+      <div class="seat-rank">星耀</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="曹俊豪">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="曹俊豪 · 王者">曹俊豪</div>
+      <div class="seat-score">127</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="丁博韬">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="丁博韬 · 王者">丁博韬</div>
+      <div class="seat-score">125</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="黄智鹏">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="黄智鹏 · 王者">黄智鹏</div>
+      <div class="seat-score">140</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="戴梓妍">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="戴梓妍 · 王者">戴梓妍</div>
+      <div class="seat-score">170</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="董桦轩">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="董桦轩 · 王者">董桦轩</div>
+      <div class="seat-score">136</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  </div>
+    </div>
+  
+    <div class="seat-group" data-group="三组">
+      <div class="sg-label" style="background: linear-gradient(135deg, hsl(330 68% 56%), hsl(330 72% 44%))">三组<span class="sg-count">10 人</span></div>
+      <div class="sg-mvp-slot">
+    <div class="group-mvp" style="--hue:330">
+      <div class="mvp-left">
+        <div class="mvp-tag">👑 组内最高分</div>
+        <div class="mvp-name" title="杨晟祺">杨晟祺</div>
+      </div>
+      <div class="mvp-right">
+        <span class="mvp-score">143</span>
+        <span class="mvp-rank">王者</span>
+      </div>
+    </div>
+  </div>
+      <div class="sg-grid">
+    <div class="seat rank-king size-6" data-key="陈知含">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="陈知含 · 王者">陈知含</div>
+      <div class="seat-score">136</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="王馨莹">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="王馨莹 · 王者">王馨莹</div>
+      <div class="seat-score">139</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="贺锦麟">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="贺锦麟 · 王者">贺锦麟</div>
+      <div class="seat-score">135</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="彭浩粱">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="彭浩粱 · 王者">彭浩粱</div>
+      <div class="seat-score">127</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="杨晟祺">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="杨晟祺 · 王者">杨晟祺</div>
+      <div class="seat-score">143</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="陈徐扬">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="陈徐扬 · 王者">陈徐扬</div>
+      <div class="seat-score">140</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="钟赟王梓">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="钟赟王梓 · 王者">钟赟王梓</div>
+      <div class="seat-score">143</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-star size-5" data-key="文歆语">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="文歆语 · 星耀">文歆语</div>
+      <div class="seat-score">120</div>
+      <div class="seat-rank">星耀</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-bronze size-0" data-key="李语菡">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="李语菡 · 青铜">李语菡</div>
+      <div class="seat-score">91</div>
+      <div class="seat-rank">青铜</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="朱煊熠">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="朱煊熠 · 王者">朱煊熠</div>
+      <div class="seat-score">142</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  </div>
+    </div>
+  
+    <div class="seat-group" data-group="四组">
+      <div class="sg-label" style="background: linear-gradient(135deg, hsl(160 68% 56%), hsl(160 72% 44%))">四组<span class="sg-count">9 人</span></div>
+      <div class="sg-mvp-slot">
+    <div class="group-mvp" style="--hue:160">
+      <div class="mvp-left">
+        <div class="mvp-tag">👑 组内最高分</div>
+        <div class="mvp-name" title="杨紫灵">杨紫灵</div>
+      </div>
+      <div class="mvp-right">
+        <span class="mvp-score">135</span>
+        <span class="mvp-rank">王者</span>
+      </div>
+    </div>
+  </div>
+      <div class="sg-grid">
+    <div class="seat rank-diamond size-4" data-key="陈昕浩宇">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="陈昕浩宇 · 钻石">陈昕浩宇</div>
+      <div class="seat-score">117</div>
+      <div class="seat-rank">钻石</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-star size-5" data-key="周语桐">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="周语桐 · 星耀">周语桐</div>
+      <div class="seat-score">124</div>
+      <div class="seat-rank">星耀</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-star size-5" data-key="卢丞锐">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="卢丞锐 · 星耀">卢丞锐</div>
+      <div class="seat-score">122</div>
+      <div class="seat-rank">星耀</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="杨紫灵">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="杨紫灵 · 王者">杨紫灵</div>
+      <div class="seat-score">135</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="胡紫晗">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="胡紫晗 · 王者">胡紫晗</div>
+      <div class="seat-score">135</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-diamond size-4" data-key="董子恒">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="董子恒 · 钻石">董子恒</div>
+      <div class="seat-score">115</div>
+      <div class="seat-rank">钻石</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-platinum size-3" data-key="温宇航">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="温宇航 · 铂金">温宇航</div>
+      <div class="seat-score">111</div>
+      <div class="seat-rank">铂金</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="李雨彤">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="李雨彤 · 王者">李雨彤</div>
+      <div class="seat-score">134</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-silver size-1" data-key="蔡欣妍">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="蔡欣妍 · 白银">蔡欣妍</div>
+      <div class="seat-score">104</div>
+      <div class="seat-rank">白银</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  </div>
+    </div>
+  
+    <div class="seat-group" data-group="五组">
+      <div class="sg-label" style="background: linear-gradient(135deg, hsl(189 68% 56%), hsl(189 72% 44%))">五组<span class="sg-count">9 人</span></div>
+      <div class="sg-mvp-slot">
+    <div class="group-mvp" style="--hue:189">
+      <div class="mvp-left">
+        <div class="mvp-tag">👑 组内最高分</div>
+        <div class="mvp-name" title="黎静涵">黎静涵</div>
+      </div>
+      <div class="mvp-right">
+        <span class="mvp-score">148</span>
+        <span class="mvp-rank">王者</span>
+      </div>
+    </div>
+  </div>
+      <div class="sg-grid">
+    <div class="seat rank-platinum size-3" data-key="吴蓬勃">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="吴蓬勃 · 铂金">吴蓬勃</div>
+      <div class="seat-score">114</div>
+      <div class="seat-rank">铂金</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="廖雨晗">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="廖雨晗 · 王者">廖雨晗</div>
+      <div class="seat-score">140</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="杨鑫易">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="杨鑫易 · 王者">杨鑫易</div>
+      <div class="seat-score">125</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="黎静涵">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="黎静涵 · 王者">黎静涵</div>
+      <div class="seat-score">148</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-gold size-2" data-key="李泽逸">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="李泽逸 · 黄金">李泽逸</div>
+      <div class="seat-score">105</div>
+      <div class="seat-rank">黄金</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="谭嘉琳">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="谭嘉琳 · 王者">谭嘉琳</div>
+      <div class="seat-score">133</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-star size-5" data-key="邬宇博">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="邬宇博 · 星耀">邬宇博</div>
+      <div class="seat-score">121</div>
+      <div class="seat-rank">星耀</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-platinum size-3" data-key="李佳恒">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="李佳恒 · 铂金">李佳恒</div>
+      <div class="seat-score">114</div>
+      <div class="seat-rank">铂金</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-platinum size-3" data-key="樊哲希">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="樊哲希 · 铂金">樊哲希</div>
+      <div class="seat-score">113</div>
+      <div class="seat-rank">铂金</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  </div>
+    </div>
+  
+    <div class="seat-group" data-group="六组">
+      <div class="sg-label" style="background: linear-gradient(135deg, hsl(217 68% 56%), hsl(217 72% 44%))">六组<span class="sg-count">9 人</span></div>
+      <div class="sg-mvp-slot">
+    <div class="group-mvp" style="--hue:217">
+      <div class="mvp-left">
+        <div class="mvp-tag">👑 组内最高分</div>
+        <div class="mvp-name" title="柳政宇">柳政宇</div>
+      </div>
+      <div class="mvp-right">
+        <span class="mvp-score">171</span>
+        <span class="mvp-rank">王者</span>
+      </div>
+    </div>
+  </div>
+      <div class="sg-grid">
+    <div class="seat rank-king size-6" data-key="李梓祺">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="李梓祺 · 王者">李梓祺</div>
+      <div class="seat-score">135</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="吴雨彤">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="吴雨彤 · 王者">吴雨彤</div>
+      <div class="seat-score">128</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="沈逸晨">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="沈逸晨 · 王者">沈逸晨</div>
+      <div class="seat-score">140</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="贺楚岩">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="贺楚岩 · 王者">贺楚岩</div>
+      <div class="seat-score">142</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-star size-5" data-key="彭梓妮">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="彭梓妮 · 星耀">彭梓妮</div>
+      <div class="seat-score">120</div>
+      <div class="seat-rank">星耀</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="徐皓岩">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="徐皓岩 · 王者">徐皓岩</div>
+      <div class="seat-score">152</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="柳政宇">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="柳政宇 · 王者">柳政宇</div>
+      <div class="seat-score">171</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="文宫巧儿">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="文宫巧儿 · 王者">文宫巧儿</div>
+      <div class="seat-score">160</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  
+    <div class="seat rank-king size-6" data-key="李双羽">
+      <button class="seat-del" data-act="del" title="删除学生">×</button>
+      <div class="seat-name" title="李双羽 · 王者">李双羽</div>
+      <div class="seat-score">148</div>
+      <div class="seat-rank">王者</div>
+      <div class="seat-btns">
+        <button class="seat-btn minus" data-act="minus" title="减 1 分">−</button>
+        <button class="seat-btn plus" data-act="plus" title="加 1 分">+</button>
+      </div>
+    </div>
+  </div>
+    </div>
+  </div>
     </div>
   </section>
 
@@ -3671,19 +5177,146 @@
     <div class="card recite-card">
       <div class="recite-head">
         <h2>背书任务</h2>
-        <span class="recite-sub" id="reciteSub">按座位表勾选 · 到期自动扣分</span>
+        <span class="recite-sub" id="reciteSub">语文 · 4 个任务 · 58 名学生</span>
       </div>
 
-      <div class="subject-tabs" id="reciteSubjects"></div>
+      <div class="subject-tabs" id="reciteSubjects"><button type="button" class="subject-tab active" data-subject="语文">语文</button><button type="button" class="subject-tab" data-subject="英语">英语</button><button type="button" class="subject-tab" data-subject="生物">生物</button></div>
 
       <div class="toolbar">
-        <select class="task-select" id="reciteTaskSelect" aria-label="选择背书任务"></select>
+        <select class="task-select" id="reciteTaskSelect" aria-label="选择背书任务"><option value="tmxwsauzrmxta" selected="">鹊桥仙（已结算）</option><option value="tmxwsaf79d81f">虞美人（已结算）</option><option value="tmxws9sblji8s">涉江采芙蓉（已结算）</option><option value="tmxws8wkurhnl">静女（已结算）</option></select>
         <button class="tool-btn" id="reciteNewBtn">＋ 新建背书任务</button>
         <button class="tool-btn ghost" id="reciteSettleBtn">结算到期任务</button>
         <span class="recite-hint">未标记的学生按「未完成」处理，到期当天之后自动扣操行分</span>
       </div>
 
-      <div class="recite-detail" id="reciteDetail"></div>
+      <div class="recite-detail" id="reciteDetail">
+    <div class="recite-editor">
+      <label class="recite-field"><span>科目</span>
+        <select id="reciteSubjectSel">
+          <option value="语文" selected="">语文</option><option value="英语">英语</option><option value="生物">生物</option>
+        </select>
+      </label>
+      <label class="recite-field"><span>任务名称</span>
+        <input type="text" id="reciteTitle" maxlength="30" value="鹊桥仙">
+      </label>
+      <label class="recite-field"><span>截止日期（当天有效）</span>
+        <input type="date" id="reciteDeadline" value="2026-12-25">
+      </label>
+      <label class="recite-field"><span>未完成扣分</span>
+        <input type="number" id="recitePenalty" min="0" max="50" step="0.5" value="1">
+      </label>
+    </div>
+
+    <div class="recite-actions">
+      <div class="recite-mode">
+        <button type="button" data-mode="done" class="active">已背</button><button type="button" data-mode="undone" class="">未背</button><button type="button" data-mode="excused" class="">免背</button>
+      </div>
+      <button class="tool-btn ghost" data-batch="all">全班设为已背</button>
+      <button class="tool-btn ghost" data-batch="clear">清除标记</button>
+      <button class="tool-btn ghost" data-batch="delete">删除任务</button>
+      <button class="tool-btn" data-batch="settle">立即结算</button>
+    </div>
+
+    <div class="recite-stats">
+      <div class="recite-stat">
+        <div class="recite-stat-top"><span>一组</span><small>10/10 · 100%</small></div>
+        <div class="recite-stat-bar"><i style="width:100%"></i></div>
+      </div>
+      <div class="recite-stat">
+        <div class="recite-stat-top"><span>二组</span><small>11/11 · 100%</small></div>
+        <div class="recite-stat-bar"><i style="width:100%"></i></div>
+      </div>
+      <div class="recite-stat">
+        <div class="recite-stat-top"><span>三组</span><small>8/10 · 80%</small></div>
+        <div class="recite-stat-bar"><i style="width:80%"></i></div>
+      </div>
+      <div class="recite-stat">
+        <div class="recite-stat-top"><span>四组</span><small>8/9 · 89%</small></div>
+        <div class="recite-stat-bar"><i style="width:89%"></i></div>
+      </div>
+      <div class="recite-stat">
+        <div class="recite-stat-top"><span>五组</span><small>9/9 · 100%</small></div>
+        <div class="recite-stat-bar"><i style="width:100%"></i></div>
+      </div>
+      <div class="recite-stat">
+        <div class="recite-stat-top"><span>六组</span><small>9/9 · 100%</small></div>
+        <div class="recite-stat-bar"><i style="width:100%"></i></div>
+      </div><div class="recite-stat">
+         <div class="recite-stat-top"><span>已自动扣分</span><small>3 人 × -1</small></div>
+       </div></div>
+    <div class="recite-summary">
+      完成率 95% · 已背 55 人 · 未完成 3 人 · 免背 0 人
+      · 该任务已结算，修改标记不再影响分数
+    </div>
+
+    
+      <div class="rc-group">
+        <div class="rc-group-head">
+          <span class="rc-group-name">一组</span>
+          <span class="rc-group-count">10 人</span>
+          <span class="rc-mini">
+            <button type="button" data-gact="done" data-group="一组">全组已背</button>
+            <button type="button" data-gact="undone" data-group="一组">全组未背</button>
+          </span>
+        </div>
+        <div class="rc-chips"><button class="rc-chip st-done" data-name="付程" title="付程 · 已背">付程</button><button class="rc-chip st-done" data-name="文卓妍" title="文卓妍 · 已背">文卓妍</button><button class="rc-chip st-done" data-name="甘雨彤" title="甘雨彤 · 已背">甘雨彤</button><button class="rc-chip st-done" data-name="黄梓晨浩" title="黄梓晨浩 · 已背">黄梓晨浩</button><button class="rc-chip st-done" data-name="黄诗悦" title="黄诗悦 · 已背">黄诗悦</button><button class="rc-chip st-done" data-name="李美雪" title="李美雪 · 已背">李美雪</button><button class="rc-chip st-done" data-name="金羽霏" title="金羽霏 · 已背">金羽霏</button><button class="rc-chip st-done" data-name="张璐珈" title="张璐珈 · 已背">张璐珈</button><button class="rc-chip st-done" data-name="陈沛涵" title="陈沛涵 · 已背">陈沛涵</button><button class="rc-chip st-done" data-name="陈诺" title="陈诺 · 已背">陈诺</button></div>
+      </div>
+      <div class="rc-group">
+        <div class="rc-group-head">
+          <span class="rc-group-name">二组</span>
+          <span class="rc-group-count">11 人</span>
+          <span class="rc-mini">
+            <button type="button" data-gact="done" data-group="二组">全组已背</button>
+            <button type="button" data-gact="undone" data-group="二组">全组未背</button>
+          </span>
+        </div>
+        <div class="rc-chips"><button class="rc-chip st-done" data-name="陈林宇" title="陈林宇 · 已背">陈林宇</button><button class="rc-chip st-done" data-name="钟炜业" title="钟炜业 · 已背">钟炜业</button><button class="rc-chip st-done" data-name="彭汪钰" title="彭汪钰 · 已背">彭汪钰</button><button class="rc-chip st-done" data-name="李泽鑫" title="李泽鑫 · 已背">李泽鑫</button><button class="rc-chip st-done" data-name="黎依萌" title="黎依萌 · 已背">黎依萌</button><button class="rc-chip st-done" data-name="唐昊天" title="唐昊天 · 已背">唐昊天</button><button class="rc-chip st-done" data-name="曹俊豪" title="曹俊豪 · 已背">曹俊豪</button><button class="rc-chip st-done" data-name="丁博韬" title="丁博韬 · 已背">丁博韬</button><button class="rc-chip st-done" data-name="黄智鹏" title="黄智鹏 · 已背">黄智鹏</button><button class="rc-chip st-done" data-name="戴梓妍" title="戴梓妍 · 已背">戴梓妍</button><button class="rc-chip st-done" data-name="董桦轩" title="董桦轩 · 已背">董桦轩</button></div>
+      </div>
+      <div class="rc-group">
+        <div class="rc-group-head">
+          <span class="rc-group-name">三组</span>
+          <span class="rc-group-count">10 人</span>
+          <span class="rc-mini">
+            <button type="button" data-gact="done" data-group="三组">全组已背</button>
+            <button type="button" data-gact="undone" data-group="三组">全组未背</button>
+          </span>
+        </div>
+        <div class="rc-chips"><button class="rc-chip st-done" data-name="陈知含" title="陈知含 · 已背">陈知含</button><button class="rc-chip st-done" data-name="王馨莹" title="王馨莹 · 已背">王馨莹</button><button class="rc-chip st-done" data-name="贺锦麟" title="贺锦麟 · 已背">贺锦麟</button><button class="rc-chip st-done" data-name="彭浩粱" title="彭浩粱 · 已背">彭浩粱</button><button class="rc-chip st-done" data-name="杨晟祺" title="杨晟祺 · 已背">杨晟祺</button><button class="rc-chip st-done" data-name="陈徐扬" title="陈徐扬 · 已背">陈徐扬</button><button class="rc-chip st-done" data-name="钟赟王梓" title="钟赟王梓 · 已背">钟赟王梓</button><button class="rc-chip" data-name="文歆语" title="文歆语 · 未标记">文歆语</button><button class="rc-chip" data-name="李语菡" title="李语菡 · 未标记">李语菡</button><button class="rc-chip st-done" data-name="朱煊熠" title="朱煊熠 · 已背">朱煊熠</button></div>
+      </div>
+      <div class="rc-group">
+        <div class="rc-group-head">
+          <span class="rc-group-name">四组</span>
+          <span class="rc-group-count">9 人</span>
+          <span class="rc-mini">
+            <button type="button" data-gact="done" data-group="四组">全组已背</button>
+            <button type="button" data-gact="undone" data-group="四组">全组未背</button>
+          </span>
+        </div>
+        <div class="rc-chips"><button class="rc-chip" data-name="陈昕浩宇" title="陈昕浩宇 · 未标记">陈昕浩宇</button><button class="rc-chip st-done" data-name="周语桐" title="周语桐 · 已背">周语桐</button><button class="rc-chip st-done" data-name="卢丞锐" title="卢丞锐 · 已背">卢丞锐</button><button class="rc-chip st-done" data-name="杨紫灵" title="杨紫灵 · 已背">杨紫灵</button><button class="rc-chip st-done" data-name="胡紫晗" title="胡紫晗 · 已背">胡紫晗</button><button class="rc-chip st-done" data-name="董子恒" title="董子恒 · 已背">董子恒</button><button class="rc-chip st-done" data-name="温宇航" title="温宇航 · 已背">温宇航</button><button class="rc-chip st-done" data-name="李雨彤" title="李雨彤 · 已背">李雨彤</button><button class="rc-chip st-done" data-name="蔡欣妍" title="蔡欣妍 · 已背">蔡欣妍</button></div>
+      </div>
+      <div class="rc-group">
+        <div class="rc-group-head">
+          <span class="rc-group-name">五组</span>
+          <span class="rc-group-count">9 人</span>
+          <span class="rc-mini">
+            <button type="button" data-gact="done" data-group="五组">全组已背</button>
+            <button type="button" data-gact="undone" data-group="五组">全组未背</button>
+          </span>
+        </div>
+        <div class="rc-chips"><button class="rc-chip st-done" data-name="吴蓬勃" title="吴蓬勃 · 已背">吴蓬勃</button><button class="rc-chip st-done" data-name="廖雨晗" title="廖雨晗 · 已背">廖雨晗</button><button class="rc-chip st-done" data-name="杨鑫易" title="杨鑫易 · 已背">杨鑫易</button><button class="rc-chip st-done" data-name="黎静涵" title="黎静涵 · 已背">黎静涵</button><button class="rc-chip st-done" data-name="李泽逸" title="李泽逸 · 已背">李泽逸</button><button class="rc-chip st-done" data-name="谭嘉琳" title="谭嘉琳 · 已背">谭嘉琳</button><button class="rc-chip st-done" data-name="邬宇博" title="邬宇博 · 已背">邬宇博</button><button class="rc-chip st-done" data-name="李佳恒" title="李佳恒 · 已背">李佳恒</button><button class="rc-chip st-done" data-name="樊哲希" title="樊哲希 · 已背">樊哲希</button></div>
+      </div>
+      <div class="rc-group">
+        <div class="rc-group-head">
+          <span class="rc-group-name">六组</span>
+          <span class="rc-group-count">9 人</span>
+          <span class="rc-mini">
+            <button type="button" data-gact="done" data-group="六组">全组已背</button>
+            <button type="button" data-gact="undone" data-group="六组">全组未背</button>
+          </span>
+        </div>
+        <div class="rc-chips"><button class="rc-chip st-done" data-name="李梓祺" title="李梓祺 · 已背">李梓祺</button><button class="rc-chip st-done" data-name="吴雨彤" title="吴雨彤 · 已背">吴雨彤</button><button class="rc-chip st-done" data-name="沈逸晨" title="沈逸晨 · 已背">沈逸晨</button><button class="rc-chip st-done" data-name="贺楚岩" title="贺楚岩 · 已背">贺楚岩</button><button class="rc-chip st-done" data-name="彭梓妮" title="彭梓妮 · 已背">彭梓妮</button><button class="rc-chip st-done" data-name="徐皓岩" title="徐皓岩 · 已背">徐皓岩</button><button class="rc-chip st-done" data-name="柳政宇" title="柳政宇 · 已背">柳政宇</button><button class="rc-chip st-done" data-name="文宫巧儿" title="文宫巧儿 · 已背">文宫巧儿</button><button class="rc-chip st-done" data-name="李双羽" title="李双羽 · 已背">李双羽</button></div>
+      </div>
+  </div>
     </div>
   </section>
 
@@ -3692,19 +5325,19 @@
     <div class="card homework-card">
       <div class="homework-head">
         <h2>作业情况</h2>
-        <span class="homework-sub" id="hwSub">勾选学生 · 批量加扣分</span>
+        <span class="homework-sub" id="hwSub">语文 · 58 人 · 已记录 0 条</span>
       </div>
 
-      <div class="subject-tabs" id="hwSubjects"></div>
+      <div class="subject-tabs" id="hwSubjects"><button type="button" class="subject-tab active" data-subject="语文">语文</button><button type="button" class="subject-tab" data-subject="数学">数学</button><button type="button" class="subject-tab" data-subject="英语">英语</button><button type="button" class="subject-tab" data-subject="生物">生物</button><button type="button" class="subject-tab" data-subject="物理">物理</button><button type="button" class="subject-tab" data-subject="化学">化学</button></div>
 
       <div class="hw-form">
         <label class="hw-field">
           <span>作业名称</span>
-          <input type="text" id="hwTitle" maxlength="30" placeholder="如：数学练习册 P32" autocomplete="off" />
+          <input type="text" id="hwTitle" maxlength="30" placeholder="如：数学练习册 P32" autocomplete="off">
         </label>
         <label class="hw-field">
           <span>日期</span>
-          <input type="date" id="hwDate" />
+          <input type="date" id="hwDate">
         </label>
         <label class="hw-field">
           <span>计入</span>
@@ -3722,7 +5355,7 @@
         <button class="hw-preset active" data-delta="-2">未交 -2</button>
         <button class="hw-preset" data-delta="-3">抄袭 -3</button>
         <label class="hw-custom">自定义
-          <input type="number" id="hwCustom" step="0.5" value="-2" />
+          <input type="number" id="hwCustom" step="0.5" value="-2">
         </label>
       </div>
 
@@ -3732,17 +5365,263 @@
         <span class="hw-selection" id="hwSelection">已选 0 人</span>
       </div>
 
-      <div class="hw-board" id="hwBoard"></div>
+      <div class="hw-board" id="hwBoard">
+      <div class="hw-group">
+        <div class="rc-group-head">
+          <span class="rc-group-name">一组</span>
+          <span class="rc-group-count">10 人</span>
+          <span class="rc-group-count subj">本科 0</span>
+          <span class="rc-mini">
+            <button type="button" data-hwact="select" data-hwgroup="一组">全选本组</button>
+            <button type="button" data-hwact="clear" data-hwgroup="一组">取消本组</button>
+          </span>
+        </div>
+        <div class="rc-chips">
+        <button type="button" class="hw-chip" data-name="付程" title="付程 · 操行分 125 · 语文作业 0">
+          付程<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="文卓妍" title="文卓妍 · 操行分 123 · 语文作业 0">
+          文卓妍<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="甘雨彤" title="甘雨彤 · 操行分 132 · 语文作业 0">
+          甘雨彤<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="黄梓晨浩" title="黄梓晨浩 · 操行分 117 · 语文作业 0">
+          黄梓晨浩<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="黄诗悦" title="黄诗悦 · 操行分 131 · 语文作业 0">
+          黄诗悦<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="李美雪" title="李美雪 · 操行分 122 · 语文作业 0">
+          李美雪<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="金羽霏" title="金羽霏 · 操行分 144 · 语文作业 0">
+          金羽霏<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="张璐珈" title="张璐珈 · 操行分 134 · 语文作业 0">
+          张璐珈<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="陈沛涵" title="陈沛涵 · 操行分 121 · 语文作业 0">
+          陈沛涵<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="陈诺" title="陈诺 · 操行分 114 · 语文作业 0">
+          陈诺<small>本科 0</small>
+        </button></div>
+      </div>
+      <div class="hw-group">
+        <div class="rc-group-head">
+          <span class="rc-group-name">二组</span>
+          <span class="rc-group-count">11 人</span>
+          <span class="rc-group-count subj">本科 0</span>
+          <span class="rc-mini">
+            <button type="button" data-hwact="select" data-hwgroup="二组">全选本组</button>
+            <button type="button" data-hwact="clear" data-hwgroup="二组">取消本组</button>
+          </span>
+        </div>
+        <div class="rc-chips">
+        <button type="button" class="hw-chip" data-name="陈林宇" title="陈林宇 · 操行分 125 · 语文作业 0">
+          陈林宇<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="钟炜业" title="钟炜业 · 操行分 122 · 语文作业 0">
+          钟炜业<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="彭汪钰" title="彭汪钰 · 操行分 129 · 语文作业 0">
+          彭汪钰<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="李泽鑫" title="李泽鑫 · 操行分 115 · 语文作业 0">
+          李泽鑫<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="黎依萌" title="黎依萌 · 操行分 128 · 语文作业 0">
+          黎依萌<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="唐昊天" title="唐昊天 · 操行分 123 · 语文作业 0">
+          唐昊天<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="曹俊豪" title="曹俊豪 · 操行分 127 · 语文作业 0">
+          曹俊豪<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="丁博韬" title="丁博韬 · 操行分 125 · 语文作业 0">
+          丁博韬<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="黄智鹏" title="黄智鹏 · 操行分 140 · 语文作业 0">
+          黄智鹏<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="戴梓妍" title="戴梓妍 · 操行分 170 · 语文作业 0">
+          戴梓妍<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="董桦轩" title="董桦轩 · 操行分 136 · 语文作业 0">
+          董桦轩<small>本科 0</small>
+        </button></div>
+      </div>
+      <div class="hw-group">
+        <div class="rc-group-head">
+          <span class="rc-group-name">三组</span>
+          <span class="rc-group-count">10 人</span>
+          <span class="rc-group-count subj">本科 0</span>
+          <span class="rc-mini">
+            <button type="button" data-hwact="select" data-hwgroup="三组">全选本组</button>
+            <button type="button" data-hwact="clear" data-hwgroup="三组">取消本组</button>
+          </span>
+        </div>
+        <div class="rc-chips">
+        <button type="button" class="hw-chip" data-name="陈知含" title="陈知含 · 操行分 136 · 语文作业 0">
+          陈知含<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="王馨莹" title="王馨莹 · 操行分 139 · 语文作业 0">
+          王馨莹<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="贺锦麟" title="贺锦麟 · 操行分 135 · 语文作业 0">
+          贺锦麟<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="彭浩粱" title="彭浩粱 · 操行分 127 · 语文作业 0">
+          彭浩粱<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="杨晟祺" title="杨晟祺 · 操行分 143 · 语文作业 0">
+          杨晟祺<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="陈徐扬" title="陈徐扬 · 操行分 140 · 语文作业 0">
+          陈徐扬<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="钟赟王梓" title="钟赟王梓 · 操行分 143 · 语文作业 0">
+          钟赟王梓<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="文歆语" title="文歆语 · 操行分 120 · 语文作业 0">
+          文歆语<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="李语菡" title="李语菡 · 操行分 91 · 语文作业 0">
+          李语菡<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="朱煊熠" title="朱煊熠 · 操行分 142 · 语文作业 0">
+          朱煊熠<small>本科 0</small>
+        </button></div>
+      </div>
+      <div class="hw-group">
+        <div class="rc-group-head">
+          <span class="rc-group-name">四组</span>
+          <span class="rc-group-count">9 人</span>
+          <span class="rc-group-count subj">本科 0</span>
+          <span class="rc-mini">
+            <button type="button" data-hwact="select" data-hwgroup="四组">全选本组</button>
+            <button type="button" data-hwact="clear" data-hwgroup="四组">取消本组</button>
+          </span>
+        </div>
+        <div class="rc-chips">
+        <button type="button" class="hw-chip" data-name="陈昕浩宇" title="陈昕浩宇 · 操行分 117 · 语文作业 0">
+          陈昕浩宇<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="周语桐" title="周语桐 · 操行分 124 · 语文作业 0">
+          周语桐<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="卢丞锐" title="卢丞锐 · 操行分 122 · 语文作业 0">
+          卢丞锐<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="杨紫灵" title="杨紫灵 · 操行分 135 · 语文作业 0">
+          杨紫灵<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="胡紫晗" title="胡紫晗 · 操行分 135 · 语文作业 0">
+          胡紫晗<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="董子恒" title="董子恒 · 操行分 115 · 语文作业 0">
+          董子恒<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="温宇航" title="温宇航 · 操行分 111 · 语文作业 0">
+          温宇航<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="李雨彤" title="李雨彤 · 操行分 134 · 语文作业 0">
+          李雨彤<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="蔡欣妍" title="蔡欣妍 · 操行分 104 · 语文作业 0">
+          蔡欣妍<small>本科 0</small>
+        </button></div>
+      </div>
+      <div class="hw-group">
+        <div class="rc-group-head">
+          <span class="rc-group-name">五组</span>
+          <span class="rc-group-count">9 人</span>
+          <span class="rc-group-count subj">本科 0</span>
+          <span class="rc-mini">
+            <button type="button" data-hwact="select" data-hwgroup="五组">全选本组</button>
+            <button type="button" data-hwact="clear" data-hwgroup="五组">取消本组</button>
+          </span>
+        </div>
+        <div class="rc-chips">
+        <button type="button" class="hw-chip" data-name="吴蓬勃" title="吴蓬勃 · 操行分 114 · 语文作业 0">
+          吴蓬勃<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="廖雨晗" title="廖雨晗 · 操行分 140 · 语文作业 0">
+          廖雨晗<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="杨鑫易" title="杨鑫易 · 操行分 125 · 语文作业 0">
+          杨鑫易<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="黎静涵" title="黎静涵 · 操行分 148 · 语文作业 0">
+          黎静涵<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="李泽逸" title="李泽逸 · 操行分 105 · 语文作业 0">
+          李泽逸<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="谭嘉琳" title="谭嘉琳 · 操行分 133 · 语文作业 0">
+          谭嘉琳<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="邬宇博" title="邬宇博 · 操行分 121 · 语文作业 0">
+          邬宇博<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="李佳恒" title="李佳恒 · 操行分 114 · 语文作业 0">
+          李佳恒<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="樊哲希" title="樊哲希 · 操行分 113 · 语文作业 0">
+          樊哲希<small>本科 0</small>
+        </button></div>
+      </div>
+      <div class="hw-group">
+        <div class="rc-group-head">
+          <span class="rc-group-name">六组</span>
+          <span class="rc-group-count">9 人</span>
+          <span class="rc-group-count subj">本科 0</span>
+          <span class="rc-mini">
+            <button type="button" data-hwact="select" data-hwgroup="六组">全选本组</button>
+            <button type="button" data-hwact="clear" data-hwgroup="六组">取消本组</button>
+          </span>
+        </div>
+        <div class="rc-chips">
+        <button type="button" class="hw-chip" data-name="李梓祺" title="李梓祺 · 操行分 135 · 语文作业 0">
+          李梓祺<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="吴雨彤" title="吴雨彤 · 操行分 128 · 语文作业 0">
+          吴雨彤<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="沈逸晨" title="沈逸晨 · 操行分 140 · 语文作业 0">
+          沈逸晨<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="贺楚岩" title="贺楚岩 · 操行分 142 · 语文作业 0">
+          贺楚岩<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="彭梓妮" title="彭梓妮 · 操行分 120 · 语文作业 0">
+          彭梓妮<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="徐皓岩" title="徐皓岩 · 操行分 152 · 语文作业 0">
+          徐皓岩<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="柳政宇" title="柳政宇 · 操行分 171 · 语文作业 0">
+          柳政宇<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="文宫巧儿" title="文宫巧儿 · 操行分 160 · 语文作业 0">
+          文宫巧儿<small>本科 0</small>
+        </button>
+        <button type="button" class="hw-chip" data-name="李双羽" title="李双羽 · 操行分 148 · 语文作业 0">
+          李双羽<small>本科 0</small>
+        </button></div>
+      </div></div>
 
       <div class="hw-actions">
-        <button class="modal-btn ok" id="hwApplyBtn" disabled>应用到所选学生</button>
+        <button class="modal-btn ok" id="hwApplyBtn" disabled="">应用到所选学生</button>
       </div>
 
       <div class="hw-history-head">
         <h3>本科目记录</h3>
-        <span class="hw-history-sub" id="hwHistorySub">可撤销任意一条</span>
+        <span class="hw-history-sub" id="hwHistorySub">语文 · 可撤销任意一条</span>
       </div>
-      <div class="hw-history" id="hwHistory"></div>
+      <div class="hw-history" id="hwHistory"><div class="recite-empty">语文还没有作业记录，勾选学生后点击「应用到所选学生」</div></div>
     </div>
   </section>
 
@@ -3758,14 +5637,14 @@
       <button class="modal-btn cancel" id="confirmCancel">取消</button>
       <button class="modal-btn ok" id="confirmOk">确定</button>
     </div>
-  </div>
+  <button type="button" class="modal-close" title="关闭（Esc）" aria-label="关闭弹窗">×</button></div>
 </div>
 
 <!-- 新增学生弹窗 -->
 <div class="modal" id="inputModal">
   <div class="modal-box">
     <h3>新增学生</h3>
-    <input type="text" id="studentNameInput" placeholder="请输入学生姓名" maxlength="10" autocomplete="off" />
+    <input type="text" id="studentNameInput" placeholder="请输入学生姓名" maxlength="10" autocomplete="off">
     <select id="studentGroupSelect">
       <option value="一组">一组</option>
       <option value="二组">二组</option>
@@ -3778,7 +5657,7 @@
       <button class="modal-btn cancel" id="inputCancel">取消</button>
       <button class="modal-btn ok" id="inputOk">添加</button>
     </div>
-  </div>
+  <button type="button" class="modal-close" title="关闭（Esc）" aria-label="关闭弹窗">×</button></div>
 </div>
 
 <!-- 更改小组编号弹窗 -->
@@ -3797,7 +5676,7 @@
       <button class="modal-btn cancel" id="renameCancel">取消</button>
       <button class="modal-btn ok" id="renameOk">保存</button>
     </div>
-  </div>
+  <button type="button" class="modal-close" title="关闭（Esc）" aria-label="关闭弹窗">×</button></div>
 </div>
 
 <!-- 导入座位表弹窗 -->
@@ -3811,7 +5690,7 @@
       复杂排版的旧版 .doc 建议先在 Word 中「另存为」.docx 再导入。
     </p>
     <label class="import-drop" id="importDrop">
-      <input type="file" id="importFile" accept=".xlsx,.docx,.doc,.csv,.txt" aria-label="选择座位表文件" />
+      <input type="file" id="importFile" accept=".xlsx,.docx,.doc,.csv,.txt" aria-label="选择座位表文件">
       <div class="import-drop-icon" id="importDropIcon">📄</div>
       <div class="import-drop-text">拖拽文件到这里，或点击选择</div>
       <div class="import-drop-sub">支持 .docx / .xlsx / .doc / .csv / .txt，单个文件不超过 20 MB</div>
@@ -3821,15 +5700,15 @@
     <div class="import-preview" id="importPreview"></div>
     <div class="import-actions">
       <button class="modal-btn cancel" id="importCancel">取消</button>
-      <button class="modal-btn cancel" id="importAppendBtn" disabled>追加导入</button>
-      <button class="modal-btn ok" id="importReplaceBtn" disabled>覆盖名单</button>
+      <button class="modal-btn cancel" id="importAppendBtn" disabled="">追加导入</button>
+      <button class="modal-btn ok" id="importReplaceBtn" disabled="">覆盖名单</button>
     </div>
     <div class="import-template">
       <button type="button" id="importTemplateBtn">下载当前座位表（CSV）</button>
       <span class="import-template-sep">|</span>
       <button type="button" id="importBlankBtn">下载空白座位表（CSV）</button>
     </div>
-  </div>
+  <button type="button" class="modal-close" title="关闭（Esc）" aria-label="关闭弹窗">×</button></div>
 </div>
 
 <!-- 数据备份弹窗 -->
@@ -3850,7 +5729,7 @@
     <div class="data-section">
       <div class="data-label">从文件恢复</div>
       <label class="import-drop" id="dataDrop">
-        <input type="file" id="dataFileInput" accept=".json,application/json" aria-label="选择 JSON 备份文件" />
+        <input type="file" id="dataFileInput" accept=".json,application/json" aria-label="选择 JSON 备份文件">
         <div class="import-drop-icon">📂</div>
         <div class="import-drop-text">点击选择或拖入 JSON 备份文件</div>
         <div class="import-drop-sub">导入前会自动校验文件完整性</div>
@@ -3859,7 +5738,7 @@
     <div class="modal-btns">
       <button class="modal-btn cancel" id="dataCloseBtn">关闭</button>
     </div>
-  </div>
+  <button type="button" class="modal-close" title="关闭（Esc）" aria-label="关闭弹窗">×</button></div>
 </div>
 
 <!-- ★ 密码验证弹窗 -->
@@ -3868,19 +5747,13 @@
     <div class="pwd-icon">🔒</div>
     <h3 id="pwdTitle">需要密码</h3>
     <p class="pwd-tip">小组积分与操行分已加密保护<br>请输入 6 位访问密码</p>
-    <input type="password"
-           class="pwd-input"
-           id="pwdInput"
-           maxlength="6"
-           inputmode="numeric"
-           autocomplete="off"
-           placeholder="••••••" />
+    <input type="password" class="pwd-input" id="pwdInput" maxlength="6" inputmode="numeric" autocomplete="off" placeholder="••••••">
     <div class="pwd-error" id="pwdError">密码错误，请重试</div>
     <div class="pwd-btns">
       <button class="pwd-btn cancel" id="pwdCancel">取消</button>
-      <button class="pwd-btn ok"     id="pwdOk">解锁</button>
+      <button class="pwd-btn ok" id="pwdOk">解锁</button>
     </div>
-  </div>
+  <button type="button" class="modal-close" title="关闭（Esc）" aria-label="关闭弹窗">×</button></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -4006,12 +5879,12 @@ confirmModal.addEventListener('keydown', e => {
    ========================================================== */
 const RANKS = [
   { name: '青铜', cls: 'rank-bronze',   max: 100,       min: -Infinity },
-  { name: '白银', cls: 'rank-silver',   max: 102,       min: 100 },
-  { name: '黄金', cls: 'rank-gold',     max: 104,       min: 102 },
-  { name: '铂金', cls: 'rank-platinum', max: 106,       min: 104 },
-  { name: '钻石', cls: 'rank-diamond',  max: 108,       min: 106 },
-  { name: '星耀', cls: 'rank-star',     max: 110,       min: 108 },
-  { name: '王者', cls: 'rank-king',     max: Infinity,  min: 110 }
+  { name: '白银', cls: 'rank-silver',   max: 105,       min: 100 },
+  { name: '黄金', cls: 'rank-gold',     max: 110,       min: 105 },
+  { name: '铂金', cls: 'rank-platinum', max: 115,       min: 110 },
+  { name: '钻石', cls: 'rank-diamond',  max: 120,       min: 115 },
+  { name: '星耀', cls: 'rank-star',     max: 125,       min: 120 },
+  { name: '王者', cls: 'rank-king',     max: Infinity,  min: 125 }
 ];
 
 function getRank(score) {
@@ -8551,5 +10424,5 @@ setInterval(() => {
   if (r.settledTasks && panel && panel.classList.contains('active')) renderRecite();
 }, 60000);
 </script>
-</body>
-</html>
+
+</body></html>
